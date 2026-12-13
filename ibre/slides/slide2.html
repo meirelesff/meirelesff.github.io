@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+  <head>
+    <title>Pesquisas econômicas</title>
+    <meta charset="utf-8" />
+    <meta name="author" content="Fernando Meireles" />
+    <script src="slide2_files/header-attrs-2.31/header-attrs.js"></script>
+    <link href="slide2_files/remark-css-0.0.1/default.css" rel="stylesheet" />
+    <link href="slide2_files/remark-css-0.0.1/metropolis.css" rel="stylesheet" />
+    <link href="slide2_files/remark-css-0.0.1/metropolis-fonts.css" rel="stylesheet" />
+    <link rel="stylesheet" href="slides.css" type="text/css" />
+  </head>
+  <body>
+    <textarea id="source">
+
+
+class: center, middle, inverse, title-slide
+
+
+
+
+
+.cabecalho[Workshop IBRE-FGV 12.2026 | Tarde]
+
+.title[
+# Pesquisas econômicas
+]
+.subtitle[
+## Workshop de pesquisa de survey
+]
+.author[
+### Fernando Meireles
+]
+.date[
+### &lt;small&gt;IESP-UERJ&lt;/small&gt;&lt;br&gt;&lt;a href="https://bsky.app/profile/meirelesff.bsky.social"&gt;<svg aria-hidden="true" role="img" viewBox="0 0 576 512" style="height:1em;width:1.12em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M407.8 294.7c-3.3-.4-6.7-.8-10-1.3c3.4 .4 6.7 .9 10 1.3zM288 227.1C261.9 176.4 190.9 81.9 124.9 35.3C61.6-9.4 37.5-1.7 21.6 5.5C3.3 13.8 0 41.9 0 58.4S9.1 194 15 213.9c19.5 65.7 89.1 87.9 153.2 80.7c3.3-.5 6.6-.9 10-1.4c-3.3 .5-6.6 1-10 1.4C74.3 308.6-9.1 342.8 100.3 464.5C220.6 589.1 265.1 437.8 288 361.1c22.9 76.7 49.2 222.5 185.6 103.4c102.4-103.4 28.1-156-65.8-169.9c-3.3-.4-6.7-.8-10-1.3c3.4 .4 6.7 .9 10 1.3c64.1 7.1 133.6-15.1 153.2-80.7C566.9 194 576 75 576 58.4s-3.3-44.7-21.6-52.9c-15.8-7.1-40-14.9-103.2 29.8C385.1 81.9 314.1 176.4 288 227.1z"/></svg>&lt;/a&gt; &lt;a href="https://x.com/meirelesff"&gt;<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"/></svg>&lt;/a&gt; &lt;a href="https://fmeireles.com"&gt;<svg aria-hidden="true" role="img" viewBox="0 0 640 512" style="height:1em;width:1.25em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M579.8 267.7c56.5-56.5 56.5-148 0-204.5c-50-50-128.8-56.5-186.3-15.4l-1.6 1.1c-14.4 10.3-17.7 30.3-7.4 44.6s30.3 17.7 44.6 7.4l1.6-1.1c32.1-22.9 76-19.3 103.8 8.6c31.5 31.5 31.5 82.5 0 114L422.3 334.8c-31.5 31.5-82.5 31.5-114 0c-27.9-27.9-31.5-71.8-8.6-103.8l1.1-1.6c10.3-14.4 6.9-34.4-7.4-44.6s-34.4-6.9-44.6 7.4l-1.1 1.6C206.5 251.2 213 330 263 380c56.5 56.5 148 56.5 204.5 0L579.8 267.7zM60.2 244.3c-56.5 56.5-56.5 148 0 204.5c50 50 128.8 56.5 186.3 15.4l1.6-1.1c14.4-10.3 17.7-30.3 7.4-44.6s-30.3-17.7-44.6-7.4l-1.6 1.1c-32.1 22.9-76 19.3-103.8-8.6C74 372 74 321 105.5 289.5L217.7 177.2c31.5-31.5 82.5-31.5 114 0c27.9 27.9 31.5 71.8 8.6 103.9l-1.1 1.6c-10.3 14.4-6.9 34.4 7.4 44.6s34.4 6.9 44.6-7.4l1.1-1.6C433.5 260.8 427 182 377 132c-56.5-56.5-148-56.5-204.5 0L60.2 244.3z"/></svg>&lt;/a&gt; &lt;a href="mailto:fernando.meireles@iesp.uerj.br"&gt;<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M64 112c-8.8 0-16 7.2-16 16v22.1L220.5 291.7c20.7 17 50.4 17 71.1 0L464 150.1V128c0-8.8-7.2-16-16-16H64zM48 212.2V384c0 8.8 7.2 16 16 16H448c8.8 0 16-7.2 16-16V212.2L322 328.8c-38.4 31.5-93.7 31.5-132 0L48 212.2zM0 128C0 92.7 28.7 64 64 64H448c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V128z"/></svg>&lt;/a&gt;
+]
+
+
+
+
+---
+.texto[De manhã]
+
+.pull-left[
+Vimos que respostas a *surveys* são resultado de uma .texto2[interação] e de um .texto2[processo de resposta] em quatro etapas, e que falhas em qualquer uma delas viram erro de mensuração
+]
+
+.pull-right[
+.font90[
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Quem responde usa tudo no instrumento como informação, inclusive as opções de resposta
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Respostas saem do que está à mão na memória e têm um componente aleatório
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> *Satisficing* cresce com a dificuldade da pergunta e cai com habilidade e motivação
+]
+]
+
+
+
+
+---
+.texto[Roteiro da tarde]
+
+.pull-left[
+.texto2[Bloco 3] Erros específicos
+
+.font90[
+- Memória e período de referência
+- Números, faixas e arredondamento
+- Redação de expectativas
+]
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> .texto2[Atividade 3]: diagnóstico da Sondagem do Consumidor
+]
+
+.pull-right[
+.texto2[Bloco 4] Desejabilidade, contexto e modo
+
+.font90[
+- Desejabilidade social
+- Ordem, modo e pesquisas com empresas
+- Comparabilidade e pré-testes
+]
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> .texto2[Atividade 4]: pré-teste
+]
+
+
+
+
+---
+Pesquisas econômicas costumam medir .texto2[três tipos de coisa]
+
+&lt;br&gt;
+
+.pull-c-left[
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> .texto2[Fatos]
+
+Renda, gastos, horas trabalhadas, situação de trabalho
+
+.font80[Existe um valor verdadeiro; o problema é lembrar e relatar]
+]
+
+.pull-c-center[
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> .texto2[Percepções e expectativas]
+
+Situação da economia, inflação esperada, intenção de compra
+
+.font80[O valor verdadeiro é um estado subjetivo; o problema é a pergunta criar a resposta]
+]
+
+.pull-c-right[
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> .texto2[Avaliações de empresas]
+
+Produção, estoques, contratações, preços
+
+.font80[Quem responde é uma organização, por meio de uma pessoa]
+]
+
+
+
+
+---
+class: inverse, mline, middle, center
+background-color: #282A36
+
+# Memória
+
+
+
+
+---
+Perguntas sobre fatos pedem que a pessoa .texto2[recupere] eventos da memória
+
+.pull-left[
+.texto2[Esquecimento]
+
+Eventos pequenos, rotineiros ou distantes ficam de fora
+
+.font90[
+- Gastos com lanche, transporte, pequenos serviços
+- Rendas irregulares (bicos, comissões)
+]
+]
+
+.pull-right[
+.texto2[*Telescoping*]
+
+Eventos de fora do período são trazidos pra dentro dele
+
+.font90[
+- "Nos últimos três meses, comprou algum eletrodoméstico?", e a geladeira foi comprada há cinco meses
+]
+]
+
+--
+
+.alert[<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF7070;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM216 336h24V272H216c-13.3 0-24-10.7-24-24s10.7-24 24-24h48c13.3 0 24 10.7 24 24v88h8c13.3 0 24 10.7 24 24s-10.7 24-24 24H216c-13.3 0-24-10.7-24-24s10.7-24 24-24zm40-208a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></svg> Esquecimento puxa os totais pra baixo; *telescoping*, pra cima]
+
+
+
+
+---
+.texto[*Telescoping*]
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Em entrevistas sem um marco inicial, domicílios relatavam mais gastos com reformas do que em entrevistas .texto2[delimitadas] (*bounded*) [(Neter e Waksberg, 1964)](https://doi.org/10.1080/01621459.1964.10480699)
+
+--
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Na entrevista delimitada, a entrevista anterior marca o início do período, e o entrevistador sabe o que já foi relatado
+
+--
+
+.alert[<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF7070;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM216 336h24V272H216c-13.3 0-24-10.7-24-24s10.7-24 24-24h48c13.3 0 24 10.7 24 24v88h8c13.3 0 24 10.7 24 24s-10.7 24-24 24H216c-13.3 0-24-10.7-24-24s10.7-24 24-24zm40-208a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></svg> Pesquisas mensais com as mesmas pessoas já têm o marco: a entrevista do mês anterior]
+
+
+
+
+---
+.texto[Período de referência]
+
+
+
+.pull-left[
+.font90[
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Curto: perde eventos raros. Longo: acumula erro de memória (esquecimento e *telescoping*)
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> O período deve acompanhar a .texto2[frequência do evento]: alimentação na última semana, eletrodomésticos no último ano
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Seja qual for, o período precisa estar .texto2[explícito] no enunciado
+]
+]
+
+.pull-right[
+&lt;img src="slide2_files/figure-html/unnamed-chunk-2-1.svg" alt="" style="display: block; margin: auto;" /&gt;
+]
+
+
+
+
+---
+.texto[Quanto erro?]
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> [Beegle et al. (2012)](https://doi.org/10.1016/j.jdeveco.2011.11.001) compararam oito desenhos de questionário de consumo em 4.000 domicílios na Tanzânia, usando um diário pessoal como referência
+
+.font90[
+- Módulos de recordação (*recall*) registram menos consumo que o diário
+- As diferenças são maiores em domicílios mais pobres e com mais adultos
+- Uma lista longa de itens com recordação de 7 dias teve a melhor relação custo-benefício
+]
+
+--
+
+.alert[<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF7070;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM216 336h24V272H216c-13.3 0-24-10.7-24-24s10.7-24 24-24h48c13.3 0 24 10.7 24 24v88h8c13.3 0 24 10.7 24 24s-10.7 24-24 24H216c-13.3 0-24-10.7-24-24s10.7-24 24-24zm40-208a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></svg> O erro de memória varia com a renda, justamente uma das variáveis que mais nos interessa]
+
+
+
+
+---
+.texto[Painéis e condicionamento]
+
+.pull-left[
+Em painéis, as mesmas pessoas respondem várias vezes. Isso ajuda a delimitar a memória, mas cria outro problema: .texto2[condicionamento]
+
+.font90[
+- Aprender o questionário (e.g., respostas que encurtam a entrevista)
+- Mudar o comportamento por ter sido perguntado
+- Ancorar na resposta anterior
+]
+]
+
+.pull-right[
+&lt;br&gt;
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Na CPS americana, o desemprego medido entre quem está no primeiro mês do painel é maior do que entre quem já foi entrevistado outras vezes, e a diferença cresceu com o tempo [(Krueger, Mas e Niu, 2017)](https://doi.org/10.1162/REST_a_00630)
+]
+
+
+
+
+---
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> .texto2[P:] e na Sondagem do Consumidor?
+
+Após cada divulgação, o IBRE envia aos informantes um relatório com os resultados e duas notícias sobre a pesquisa:
+
+.font90[
+&gt; O envio destas informações tem por objetivo retribuir a gentileza do consumidor em colaborar com a pesquisa. Os dados e análises podem ser utilizados pelo informante na .grifo[comparação de suas próprias expectativas com as da média] do setor [...]
+]
+
+.font80[
+Fonte: [FGV IBRE (2025)](https://portalibre.fgv.br/sites/default/files/2025-03/sondagem-do-consumidor_fgv_aspectos-metodologicos_v1_20-02-25.pdf), Sondagem do Consumidor: aspectos conceituais e metodológicos, p. 14
+]
+
+--
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> A média divulgada pode ancorar a expectativa do mês seguinte? Como saber?
+
+???
+Um teste simples: sortear uma parte dos informantes para não receber o relatório por alguns meses e comparar a dispersão e o nível das expectativas de inflação entre os dois grupos. Se o relatório ancora, a dispersão cai no grupo que recebe.
+
+
+
+
+---
+class: inverse, mline, middle, center
+background-color: #282A36
+
+# Números
+
+
+
+
+---
+.texto[Número ou faixa?]
+
+.pull-left[
+.texto2[Valor exato]
+
+.font90[
+- Mais informação (média, dispersão)
+- Mais recusas e "não sei"
+- Arredondamento
+]
+]
+
+.pull-right[
+.texto2[Faixas]
+
+.font90[
+- Menos recusas
+- Perde informação dentro da faixa
+- Limites nominais envelhecem com a inflação
+]
+]
+
+--
+
+&lt;br&gt;
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Uma solução intermediária: .texto2[faixas desdobradas] (*unfolding brackets*)
+
+
+
+
+---
+.texto[Faixas desdobradas]
+
+.pull-left[
+.font90[
+&gt; Qual foi a renda da sua família no mês passado?
+
+<svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"><path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/></svg> "Não sei" ou "prefiro não dizer"
+
+&gt; Foi mais ou menos que R$ 3.000?
+
+<svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"><path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/></svg> "Mais"
+
+&gt; Foi mais ou menos que R$ 6.000?
+]
+]
+
+.pull-right[
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Usadas em pesquisas como o HRS, as faixas desdobradas recuperam informação de boa parte de quem não daria o valor exato [(Juster e Smith, 1997)](https://doi.org/10.1080/01621459.1997.10473648)
+
+--
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Cuidado: o primeiro valor perguntado funciona como âncora
+]
+
+
+
+
+---
+.texto[Arredondamento]
+
+
+
+Expectativas de inflação de 2.000 pessoas; metade arredonda para múltiplos de 5 (dados simulados)
+
+.pull-left2[
+.font80[
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> 61% são múltiplos de 5; sem arredondar, seriam 20%
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Mediana relatada: 5,0; verdadeira: 5,4
+]
+]
+
+.pull-right2[
+&lt;img src="slide2_files/figure-html/unnamed-chunk-4-1.svg" alt="" style="display: block; margin: auto;" /&gt;
+]
+
+
+
+
+---
+.texto[Arredondamento também é informação]
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> No Michigan, as respostas de expectativa de inflação se concentram em números redondos. [Binder (2017)](https://doi.org/10.1016/j.jmoneco.2017.06.001) usa o arredondamento como medida de .texto2[incerteza]
+
+--
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Quem responde "5" pode querer dizer "algo entre 3 e 7"
+
+--
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> .texto2[P:] uma mediana que fica parada em 5% durante meses indica expectativas estáveis ou respostas arredondadas?
+
+
+
+
+---
+.texto[Valores extremos] Michigan: checagem durante a coleta
+
+.font70[
+&gt; During the next 12 months, do you think that prices in general will go up, or go down, or stay where they are now?
+&gt;
+&gt; (Se "stay where they are") Do you mean that prices will go up at the same rate as now, or that prices in general will not go up during the next 12 months?
+&gt;
+&gt; By about what percent do you expect prices to go (up/down) on the average, during the next 12 months?
+]
+
+.pull-left[
+.font80[
+.texto2[Telefone]: acima de 5%, o entrevistador confirma: *"Let me make sure I have that correct. You said that you expect prices to go (up/down) during the next 12 months by (X) percent. Is that correct?"*
+]
+]
+
+.pull-right[
+.font80[
+.texto2[Web] (desde 2024): aceita de 0,1 a 100 e, a partir de 5%, pergunta: *"To confirm, you expect prices to go {up/down} during the next 12 months by {X}%. Is that correct?"*
+]
+]
+
+.font70[
+Fonte: Surveys of Consumers, questionários [por telefone](https://data.sca.isr.umich.edu/fetchdoc.php?docid=24776) (A12–A12b, p. 5) e [web](https://data.sca.isr.umich.edu/fetchdoc.php?docid=75445) (Q13–Q13a, p. 7)
+]
+
+--
+
+.font90[
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> .texto2[P:] uma resposta de 30% em um mês de inflação alta é erro de digitação ou expectativa? Como saber depois da coleta?
+]
+
+???
+Quem responde "não sei" ao percentual ouve outra versão: "How many cents on the dollar do you expect prices to go (up/down)...?". A checagem durante a coleta separa erro de digitação de expectativa alta; um corte depois da coleta (pelo boxplot, por exemplo) não consegue e, com distribuição assimétrica à direita, corta mais valores altos que baixos.
+
+
+
+
+---
+.texto[Quem responde diferente?]
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Na Sondagem do Consumidor (2005–2016), a inflação esperada cai com a renda [(Teixeira, Oliveira e Ferreira, 2017)](https://doi.org/10.1590/0101-41614733fip)
+
+.font90[
+| Renda familiar (R$) | Até 2.100 | 2.100 a 4.800 | 4.800 a 9.600 | Acima de 9.600 |
+|---|:---:|:---:|:---:|:---:|
+| Inflação esperada (%) | 9,82 | 8,89 | 8,65 | 7,94 |
+]
+
+--
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> .texto2[P:] diferença de expectativa ou de compreensão da pergunta?
+
+???
+Provavelmente as duas coisas: famílias de renda mais baixa gastam mais com alimentos e enfrentam outra inflação; e podem entender "inflação" como o preço do que compram. É o tema do próximo bloco.
+
+
+
+
+---
+class: inverse, mline, middle, center
+background-color: #282A36
+
+# Redação de expectativas
+
+
+
+
+---
+.texto[Inflação de quê?]
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> [Bruine de Bruin et al. (2012)](https://doi.org/10.1016/j.joep.2012.02.001) compararam três redações para a mesma expectativa:
+
+.font90[
+- "a inflação"
+- "os preços em geral"
+- "os preços das coisas que você compra"
+]
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Perguntar sobre .texto2["inflação"] gerou respostas menores e menos dispersas do que perguntar sobre preços
+
+--
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> .texto2[P:] o que a pessoa entende por "inflação brasileira"? O IPCA? O preço do supermercado? A manchete do jornal?
+
+
+
+
+---
+.texto[Três formas de perguntar]
+
+.pull-c-left[
+.font80[
+.texto2[IBRE]
+
+&gt; Na sua opinião, de quanto será a inflação brasileira nos próximos 12 meses? \_\_\_%
+
+Depois: comparação com os últimos 12 meses, em cinco pontos
+]
+]
+
+.pull-c-center[
+.font80[
+.texto2[Michigan]
+
+&gt; During the next 12 months, do you think that prices in general will go up, or go down, or stay where they are now?
+
+Depois: *"By about what percent...?"*, com checagem acima de 5%
+]
+]
+
+.pull-c-right[
+.font80[
+.texto2[Comissão Europeia]
+
+&gt; By comparison with the past 12 months, how do you expect that consumer prices will develop in the next 12 months?
+
+Depois: o percentual
+]
+]
+
+.font80[
+Fontes: [FGV IBRE (2025)](https://portalibre.fgv.br/sites/default/files/2025-03/sondagem-do-consumidor_fgv_aspectos-metodologicos_v1_20-02-25.pdf); [Michigan](https://data.sca.isr.umich.edu/technical-docs.php); [Comissão Europeia](https://economy-finance.ec.europa.eu/document/download/4f162b92-e654-4cef-beed-38960dae1b09_en?filename=bcs_user_guide.pdf)
+]
+
+
+
+
+---
+.texto[Direção ou número primeiro?]
+
+.pull-left[
+.texto2[Direção primeiro] (Michigan, CE)
+
+.font90[
+- A pergunta fácil prepara a difícil
+- Quem não tem um número ainda informa a direção
+- O número já vem com sinal (subir ou cair)
+]
+]
+
+.pull-right[
+.texto2[Número primeiro] (IBRE)
+
+.font90[
+- Quem não tem um número precisa chutar um
+- O número ancora a resposta qualitativa seguinte
+- Comparar com "os últimos 12 meses" exige saber a inflação passada
+]
+]
+
+--
+
+&lt;br&gt;
+
+.alert[<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF7070;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM216 336h24V272H216c-13.3 0-24-10.7-24-24s10.7-24 24-24h48c13.3 0 24 10.7 24 24v88h8c13.3 0 24 10.7 24 24s-10.7 24-24 24H216c-13.3 0-24-10.7-24-24s10.7-24 24-24zm40-208a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></svg> Nenhuma ordem é neutra. O que importa é mantê-la fixa e conhecer seu efeito]
+
+
+
+
+---
+.texto[Aquiescência]
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Em escalas de concordância, a tendência a concordar se soma à opinião
+
+.pull-left[
+.texto2[Concordância]
+
+.font90[
+&gt; A situação econômica da minha cidade vai melhorar nos próximos seis meses
+
+- Concordo totalmente ... Discordo totalmente
+]
+]
+
+.pull-right[
+.texto2[Escala específica]
+
+.font90[
+&gt; Nos próximos seis meses, a situação econômica da cidade em que reside estará:
+
+- Muito melhor ... Muito pior
+]
+]
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Escalas específicas medem melhor [(Saris et al., 2010)](https://doi.org/10.18148/srm/2010.v4i1.2682). As sondagens do IBRE já usam esse formato
+
+
+
+
+---
+class: inverse, mline, middle, center
+background-color: #282A36
+
+# Atividade 3
+
+
+
+
+---
+.texto[Atividade 3] Diagnóstico da Sondagem do Consumidor
+
+.pull-left[
+Em grupos, para cada item a seguir:
+
+.font90[
+<svg aria-hidden="true" role="img" viewBox="0 0 256 512" style="height:1em;width:0.5em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M160 64c0-11.8-6.5-22.6-16.9-28.2s-23-5-32.8 1.6l-96 64C-.5 111.2-4.4 131 5.4 145.8s29.7 18.7 44.4 8.9L96 123.8V416H32c-17.7 0-32 14.3-32 32s14.3 32 32 32h96 96c17.7 0 32-14.3 32-32s-14.3-32-32-32H160V64z"/></svg> Há alguma etapa do processo de resposta que pode ter problema?
+
+<svg aria-hidden="true" role="img" viewBox="0 0 320 512" style="height:1em;width:0.62em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M142.9 96c-21.5 0-42.2 8.5-57.4 23.8L54.6 150.6c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L40.2 74.5C67.5 47.3 104.4 32 142.9 32C223 32 288 97 288 177.1c0 38.5-15.3 75.4-42.5 102.6L109.3 416H288c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-12.9 0-24.6-7.8-29.6-19.8s-2.2-25.7 6.9-34.9L200.2 234.5c15.2-15.2 23.8-35.9 23.8-57.4c0-44.8-36.3-81.1-81.1-81.1z"/></svg> Qual erro e qual a direção provável?
+
+<svg aria-hidden="true" role="img" viewBox="0 0 320 512" style="height:1em;width:0.62em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 64C0 46.3 14.3 32 32 32H272c13.2 0 25 8.1 29.8 20.4s1.5 26.3-8.2 35.2L162.3 208H184c75.1 0 136 60.9 136 136s-60.9 136-136 136H105.4C63 480 24.2 456 5.3 418.1l-1.9-3.8c-7.9-15.8-1.5-35 14.3-42.9s35-1.5 42.9 14.3l1.9 3.8c8.1 16.3 24.8 26.5 42.9 26.5H184c39.8 0 72-32.2 72-72s-32.2-72-72-72H80c-13.2 0-25-8.1-29.8-20.4s-1.5-26.3 8.2-35.2L189.7 96H32C14.3 96 0 81.7 0 64z"/></svg> Como testar uma alternativa .texto2[sem quebrar a série]?
+]
+]
+
+.pull-right[
+.alert[
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF7070;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM216 336h24V272H216c-13.3 0-24-10.7-24-24s10.7-24 24-24h48c13.3 0 24 10.7 24 24v88h8c13.3 0 24 10.7 24 24s-10.7 24-24 24H216c-13.3 0-24-10.7-24-24s10.7-24 24-24zm40-208a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></svg> Os itens são do questionário público da Sondagem do Consumidor [(FGV IBRE, 2025)](https://portalibre.fgv.br/sites/default/files/2025-03/sondagem-do-consumidor_fgv_aspectos-metodologicos_v1_20-02-25.pdf)
+]
+]
+
+
+
+
+---
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> .texto2[P:] o que é "normal"?
+
+&lt;br&gt;
+.font90[
+&gt; 1\. Com base no seu cotidiano, como você percebe a situação atual da economia em sua cidade?
+
+- Muito boa
+- Boa
+- Normal
+- Ruim
+- Muito ruim
+]
+
+.font80[
+A mesma escala aparece em emprego (3) e na situação financeira da família (5)
+]
+
+???
+"Normal" é o ponto médio, mas é uma referência pessoal: normal comparado a quê? Ao ano passado, à média histórica da cidade? Depois de uma crise longa, o normal de cada um se desloca (adaptação), e o ponto neutro da escala muda com o tempo. "Com base no seu cotidiano" ajuda: ancora a resposta na experiência. Teste: probing "o que é normal pra você?".
+
+
+
+
+---
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> .texto2[P:] e aqui?
+
+&lt;br&gt;
+.font90[
+&gt; 7\. Qual dessas frases melhor descreve a situação financeira de sua família?
+
+- Estamos poupando muito
+- Estamos poupando um pouco
+- Não estamos poupando nem endividando
+- Estamos usando recursos de poupança para cobrir as despesas correntes
+- Estamos nos endividando
+]
+
+???
+As opções não são mutuamente exclusivas: uma família pode poupar e pagar um financiamento ao mesmo tempo. "Endividando" junta financiamento imobiliário e cheque especial. "Poupança" pode ser lida como a caderneta. Não há período de referência: "estamos" quer dizer este mês? Este ano? Teste: probing "em que você pensou quando disse 'endividando'?".
+
+
+
+
+---
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> .texto2[P:] quantas tarefas essa pergunta pede?
+
+&lt;br&gt;
+.font90[
+&gt; 8\. Nos próximos seis meses, em relação aos últimos seis meses, os seus gastos com bens de consumo durável (eletroeletrônicos, utilidades domésticas ou outros), serão:
+
+- Muito maiores
+- Um pouco maiores
+- Iguais
+- Um pouco menores
+- Muito menores
+]
+
+???
+Duas tarefas: lembrar o gasto dos últimos seis meses (memória) e prever os próximos seis (expectativa), e depois comparar. "Bens de consumo durável" é jargão; os exemplos ajudam, mas "ou outros" amplia. Gasto nominal ou quantidade? Com inflação, o mesmo fogão custa mais. Compras de duráveis são raras: muita gente não comprou nada e não vai comprar, e responde "iguais". "Seus gastos" ou da família?
+
+
+
+
+---
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> .texto2[P:] e nessa sequência?
+
+.font90[
+&gt; 11\. Na sua opinião, de quanto será a inflação brasileira nos próximos 12 meses? \_\_\_%
+
+&gt; 12\. Na comparação com os últimos 12 meses, como evoluirá a taxa de inflação nos próximos 12 meses?
+
+- Aumentará muito; Aumentará um pouco; Ficará estável; Cairá um pouco; Cairá muito
+
+&gt; 13\. Em relação à sua própria previsão para os próximos 12 meses, como você imagina que estará a taxa de inflação ao consumidor brasileira daqui a três anos:
+]
+
+--
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Compare com o Michigan: *"Do you mean that prices will go up at the same rate as now, or that prices in general will not go up?"*
+
+???
+"Inflação brasileira" (11) e "inflação ao consumidor brasileira" (13 e 14): duas redações para o mesmo conceito. O número vem antes da direção. "Ficará estável" é ambíguo: a taxa fica estável (os preços seguem subindo no mesmo ritmo) ou os preços ficam estáveis? O Michigan pergunta isso explicitamente; a Comissão Europeia separa as duas opções. Validação possível com os próprios dados: comparar o número de 11 com a direção de 12 e com a inflação passada.
+
+
+
+
+---
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> .texto2[P:] qual taxa de juros?
+
+&lt;br&gt;
+.font90[
+&gt; 15\. Na sua opinião, nos próximos seis meses a taxa de juros irá:
+
+- Subir
+- Manter-se
+- Cair
+]
+
+--
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> A nota metodológica registra que "não há especificação sobre o tipo de taxa de juros"
+
+--
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Compare com o Michigan: *"interest rates for borrowing money"*
+
+???
+Selic, cartão, financiamento, cheque especial? A Selic é a mais noticiada; para a família, os juros que importam são os do crédito. Pessoas diferentes respondem sobre taxas diferentes, e as taxas não se movem juntas. A escala tem três pontos, diferente das demais. Teste: probing "em qual taxa você pensou?".
+
+
+
+
+---
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> .texto2[P:] onde marca quem está procurando emprego?
+
+.font90[
+&gt; No momento você está empregado?
+
+- Sim; Não
+
+&gt; Em relação ao mercado de trabalho, como você definiria sua situação atual? (marcar sua principal fonte de renda)
+
+- Empregado do setor privado com carteira assinada; Empregado do setor privado sem carteira assinada; Empregado do setor público; Trabalhador doméstico com carteira assinada; Trabalhador doméstico sem carteira assinada; Militar [...]; Empregador; Conta própria; Estudante; Dona (o) de casa; Aposentado; Não quero responder
+]
+
+???
+Não há opção para desocupados. Quem trabalha por conta própria ou é empregador pode responder "não" a "está empregado?", lendo "empregado" como "com patrão". "Principal fonte de renda" mistura situação de ocupação com fonte de renda: um aposentado que trabalha marca o quê? Para uma sondagem que pergunta sobre a facilidade de conseguir emprego, saber quem está desocupado importa. Compare com a PNADc: várias perguntas curtas e uma semana de referência.
+
+
+
+
+---
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> .texto2[P:] e nas faixas?
+
+&lt;br&gt;
+
+.pull-left[
+.font90[
+&gt; Idade do respondente:
+
+- Menos de 35 anos
+- Entre 35 – 44 anos
+- Entre 45 – 60 anos
+- Mais de 61 anos
+]
+]
+
+.pull-right[
+.font90[
+&gt; Renda Familiar Mensal:
+
+- Até R$ 2.100,00
+- Entre R$ 2.100,01 e R$ 4.800,00
+- Entre R$ 4.800,01 e R$ 9.600,00
+- Mais de R$ 9.600,01
+]
+]
+
+???
+Quem tem 61 anos não tem faixa. As faixas de renda vêm dos quartis de consumo da POF 2002/03 e são as mesmas nos dados de 2005 a 2016 (Teixeira et al., 2017) e na nota de 2025. Com a inflação acumulada, a composição das faixas muda, e a renda também é usada como ponderador. Renda bruta ou líquida? Quem conta como família vem no item seguinte.
+
+
+
+
+---
+class: inverse, mline, middle, center
+background-color: #282A36
+
+# Desejabilidade
+
+
+
+
+---
+.texto[Definição simples]
+
+.texto2[Viés de desejabilidade social] é um erro sistemático de mensuração que ocorre quando pessoas respondem *o que acham que outras pessoas gostariam de ouvir*
+
+--
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Em outras palavras, pessoas respondem de forma a .texto2[gerenciar sua imagem social]
+
+--
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Desejabilidade puxa respostas pra baixo (dívidas, apostas, renda informal) ou pra cima (poupança, doações, idas à igreja)
+
+
+
+
+---
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Três dimensões da desejabilidade social
+
+.font90[
+| Dimensão | Explicação | Exemplos |
+|----------|------------|----------|
+| .texto2[Intrusão] | Perguntas invasivas ou que geram desconforto | Renda, patrimônio, dívidas |
+| .texto2[Ameaça] | Medo de que respostas tenham consequências | Renda informal, benefícios sociais, impostos |
+| .texto2[Desaprovação] | Perguntas que podem gerar repreensão | Inadimplência, apostas |
+]
+
+
+
+
+---
+.texto[Renda]
+
+.pull-left[
+.texto2[Sub-relato]
+
+.font90[
+- Rendas de transferências e de aplicações são mais sub-relatadas que salários (Moore, Stinson e Welniak, 2000)
+- Nos EUA, a parcela de benefícios sociais captada por *surveys* domiciliares caiu nas últimas décadas [(Meyer, Mok e Sullivan, 2015)](https://doi.org/10.1257/jep.29.4.199)
+]
+]
+
+.pull-right[
+.texto2[Por quê?]
+
+.font90[
+- Medo de perder benefícios ou de chamar a atenção do fisco
+- Intrusão: renda é assunto privado
+- Memória: rendas irregulares são esquecidas
+]
+]
+
+--
+
+.alert[<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF7070;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM216 336h24V272H216c-13.3 0-24-10.7-24-24s10.7-24 24-24h48c13.3 0 24 10.7 24 24v88h8c13.3 0 24 10.7 24 24s-10.7 24-24 24H216c-13.3 0-24-10.7-24-24s10.7-24 24-24zm40-208a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></svg> Desejabilidade também gera não-resposta ao item: renda está entre as perguntas com mais recusas]
+
+
+
+
+---
+background-color: #FFFFFF
+.texto[Um exemplo]
+
+.pull-left2[
+.font90[
+Em *surveys*, `22,1%` dos americanos costumam dizer que vão à igreja semanalmente. Dados georreferenciados via *smartphones* indicam que são apenas `4,6%` ([Pope 2025](https://www.nber.org/system/files/working_papers/w32334/w32334.pdf))
+
+]]
+
+.pull-right2[
+&lt;img src="imgs/igreja.png" alt="" width="600px" style="display: block; margin: auto;" /&gt;
+]
+
+
+
+
+---
+.texto[Causas principais]
+
+.pull-c-left[
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> .texto2[Presença da pessoa entrevistadora]
+
+Desconforto, sensação de julgamento, conformidade, etc.
+]
+
+.pull-c-center[
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> .texto2[Presença de outras pessoas]
+
+Familiares ou cônjuges presentes, colegas de trabalho, etc.
+]
+
+.pull-c-right[
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> .texto2[Ambiente e modo]
+
+Percepção sobre privacidade e anonimato, confiança na instituição que faz a pesquisa, etc.
+]
+
+--
+
+.alert[<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF7070;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM216 336h24V272H216c-13.3 0-24-10.7-24-24s10.7-24 24-24h48c13.3 0 24 10.7 24 24v88h8c13.3 0 24 10.7 24 24s-10.7 24-24 24H216c-13.3 0-24-10.7-24-24s10.7-24 24-24zm40-208a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></svg> Modo online não é bala de prata: se a pessoa sente que alguém vê as respostas, a desejabilidade continua]
+
+
+
+
+---
+.texto[O que fazer?]
+
+.pull-left[
+.texto2[Privacidade]
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Questionários auto-administrados para itens sensíveis
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Reforçar anonimato e confidencialidade, com o nome da instituição
+]
+
+.pull-right[
+.texto2[Métodos experimentais]
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> *List experiment*: lista de itens neutros + 1 sensível para metade da amostra; a diferença de médias estima o item sensível
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> *Randomized response*: um sorteio decide se a pessoa responde à pergunta sensível ou a uma neutra
+]
+
+
+
+
+---
+background-color: #FFFFFF
+
+.pull-left2[
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Experimentos ajudam [(Rosenfeld et al. 2016)](https://onlinelibrary.wiley.com/doi/full/10.1111/ajps.12205)
+]
+
+.pull-right2[
+
+&lt;img src="imgs/experimentos.png" alt="" width="520px" style="display: block; margin: auto;" /&gt;
+
+]
+
+
+
+
+---
+class: inverse, mline, middle, center
+background-color: #282A36
+
+# Contexto e modo
+
+
+
+
+---
+.texto[Ordem e contexto]
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Perguntas anteriores ativam considerações que entram nas respostas seguintes (lembram de Zaller?)
+
+--
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> A ordem das perguntas cria relações artificiais entre a situação econômica pessoal e preferências políticas [(Sears e Lau, 1983)](https://doi.org/10.2307/2111016)
+
+--
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> E percepções sobre a economia seguem o partido: no Michigan, republicanos tinham sentimento mais alto que democratas no governo Trump; no governo Biden, o padrão se inverteu (ver também [Bartels, 2002](https://doi.org/10.1023/A:1021226224601))
+
+--
+
+.alert[<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF7070;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM216 336h24V272H216c-13.3 0-24-10.7-24-24s10.7-24 24-24h48c13.3 0 24 10.7 24 24v88h8c13.3 0 24 10.7 24 24s-10.7 24-24 24H216c-13.3 0-24-10.7-24-24s10.7-24 24-24zm40-208a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></svg> Em sondagens econômicas: nada de perguntas sobre governo antes do bloco econômico, e ordem fixa entre ondas]
+
+
+
+
+---
+.texto[Modo]
+
+.pull-left[
+.texto2[Telefone]
+
+.font90[
+- O entrevistador gera respostas mais favoráveis e menos "não sei"
+- Opções ouvidas: vantagem para as últimas (recência)
+]
+]
+
+.pull-right[
+.texto2[Internet]
+
+.font90[
+- Sem entrevistador, respostas menos favoráveis
+- Opções lidas: vantagem para as primeiras (primazia)
+- Mais escolhas do ponto médio ("igual")
+]
+]
+
+&lt;br&gt;
+
+.font80[
+Fontes: [Krosnick e Alwin (1987)](https://doi.org/10.1086/269029); [Michigan (2024)](https://www.sca.isr.umich.edu/files/methodtransitionannouncement2024.pdf)
+]
+
+
+
+
+---
+.texto[Michigan, 2024]
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Telefone celular (RDD) `\(\rightarrow\)` internet com amostragem por endereço. Por telefone, uma entrevista completa exigia mais de 90 discagens e mais de três horas de trabalho do entrevistador
+
+--
+
+.pull-left[
+.texto2[Como]
+
+.font90[
+- Sete anos de coleta paralela na web
+- Transição em quatro meses: 25%, 50%, 75% e 100% web
+]
+]
+
+.pull-right[
+.texto2[Correlação web–telefone]
+
+.font90[
+- Índice de sentimento: 0,97
+- Condições atuais: 0,98 (nível mais baixo na web)
+- Inflação esperada, 12 meses: 0,94; cinco anos: 0,81
+]
+]
+
+.font80[
+Fonte: [Hsu (2024)](https://www.sca.isr.umich.edu/files/methodtransitionannouncement2024.pdf)
+]
+
+
+
+
+---
+.texto[A exceção]
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Expectativa de renda nominal: correlação web–telefone de .texto2[0,14]
+
+--
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Desde 2017, entre 22% e 29% escolhiam "ficar igual" no telefone; na web, entre 18% e 62%
+
+--
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> A decisão: não emendar. A série deve ser lida separadamente antes e depois da transição
+
+--
+
+.alert[<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF7070;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM216 336h24V272H216c-13.3 0-24-10.7-24-24s10.7-24 24-24h48c13.3 0 24 10.7 24 24v88h8c13.3 0 24 10.7 24 24s-10.7 24-24 24H216c-13.3 0-24-10.7-24-24s10.7-24 24-24zm40-208a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></svg> O efeito do modo varia por pergunta: não há um fator de correção único]
+
+
+
+
+---
+.texto[Isolando os erros]
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Uma mudança de modo mistura três efeitos:
+
+.font90[
+- .texto2[Entrevistador]: presença ou ausência de alguém do outro lado (mensuração)
+- .texto2[Apresentação]: escala ouvida ou lida (mensuração)
+- .texto2[Amostra]: quem tem telefone, endereço ou internet (representação)
+]
+
+--
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> .texto2[P:] a Sondagem do Consumidor coleta por internet e telefone. A proporção de cada modo muda ao longo do tempo? Os resultados são comparados por modo?
+
+
+
+
+---
+class: inverse, mline, middle, center
+background-color: #282A36
+
+# Empresas
+
+
+
+
+---
+.texto[Quem responde por uma empresa?]
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Em pesquisas com empresas, o processo de resposta tem duas camadas [(Bavdaž, 2010)](https://www150.statcan.gc.ca/n1/en/catalogue/12-001-X201000111245)
+
+.pull-left[
+.texto2[Individual]
+
+.font90[
+- Compreensão, recuperação, julgamento e resposta, como vimos de manhã
+]
+]
+
+.pull-right[
+.texto2[Organizacional]
+
+.font90[
+- Quem é designado para responder
+- Acesso a registros e sistemas
+- Consulta a colegas e autorização
+- Prioridade dada à pesquisa
+]
+]
+
+.font80[
+Ver também [Snijkers et al. (2013)](https://doi.org/10.1002/9781118447895)
+]
+
+
+
+
+---
+.texto[Normal pra quem?]
+
+.font90[
+&gt; Do you consider your current stock of finished products to be...?
+
+- too large (above normal)
+- adequate (normal for the season)
+- too small (below normal)
+]
+
+.font80[
+Fonte: Comissão Europeia, indústria, Q4. Entra no indicador de confiança da indústria com sinal invertido
+]
+
+--
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> "Normal" depende da referência de quem responde: a sazonalidade, o histórico da empresa, a meta do mês
+
+--
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Troca de respondente `\(\rightarrow\)` troca de referência. Produção vem de registros; expectativas e "normal" vêm de julgamento
+
+
+
+
+---
+class: inverse, mline, middle, center
+background-color: #282A36
+
+# Comparabilidade
+
+
+
+
+---
+background-color: #FFFFFF
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Mesmo em questões estruturadas e conhecidas, respostas a *surveys* variam aparentemente sem razão
+
+&lt;img src="imgs/country.png" alt="" width="720px" style="display: block; margin: auto;" /&gt;
+
+.font80[
+Fonte: [Yougov US](https://today.yougov.com/topics/politics/trackers/direction-of-the-united-states)
+]
+
+
+
+
+---
+Uma visualização do modelo é imaginar que pessoas têm .texto2[tendências centrais] e .texto2[variação aleatória] em suas respostas
+
+
+
+.pull-left2[
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Pessoas mais ambivalentes respondem de forma mais aleatória: a mesma pessoa pode dizer "igual" em um mês e "melhor" no outro
+]
+
+.pull-right2[
+&lt;img src="slide2_files/figure-html/unnamed-chunk-9-1.svg" alt="" style="display: block; margin: auto;" /&gt;
+]
+
+
+
+
+---
+count:false
+Uma visualização do modelo é imaginar que pessoas têm .texto2[tendências centrais] e .texto2[variação aleatória] em suas respostas
+
+.pull-left2[
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Pessoas com maior atenção, ao contrário, têm menor variância
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> .texto2[P:] o que isso implica para a variação mensal de um saldo?
+]
+
+.pull-right2[
+&lt;img src="slide2_files/figure-html/unnamed-chunk-10-1.svg" alt="" style="display: block; margin: auto;" /&gt;
+]
+
+
+
+
+---
+.texto[Corrigir ou preservar?]
+
+.pull-left[
+.texto2[Corrigir o item]
+
+.font90[
+- Melhora a mensuração daqui pra frente
+- Quebra a série
+]
+]
+
+.pull-right[
+.texto2[Preservar o item]
+
+.font90[
+- Mantém a comparabilidade
+- Mantém o erro
+]
+]
+
+--
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Formas de não escolher entre os dois:
+
+.font80[
+- .texto2[Sobreposição]: PME e PNAD anual conviveram com a PNADc
+- .texto2[Transição gradual]: Michigan, em quatro meses
+- .texto2[*Split-ballot*]: parte da amostra recebe a nova versão
+- .texto2[Séries separadas]: quando a quebra é grande (Michigan, renda nominal)
+]
+
+
+
+
+---
+class: inverse, mline, middle, center
+background-color: #282A36
+
+# Pré-testes
+
+
+
+
+---
+.texto[Entrevistas cognitivas]
+
+.pull-left[
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> *Think-aloud*: "diga tudo o que passar pela sua cabeça enquanto responde"
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> *Probing*: perguntas depois da resposta
+]
+
+.pull-right[
+.texto2[Para a pergunta de inflação]
+
+.font90[
+- O que você entendeu por "inflação brasileira"?
+- Como chegou nesse número?
+- Pensou em algum preço específico?
+]
+]
+
+--
+
+&lt;br&gt;
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> [Hinck et al. (2026)](https://gking.harvard.edu/debrief/) propõem revisar a pergunta e repetir a checagem até que respondentes a entendam como pretendido. Em perguntas comuns, encontram grandes distâncias entre a intenção de quem pergunta e o entendimento de quem responde
+
+
+
+
+---
+.texto[*Split-ballot*]
+
+
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Sortear quem recebe a versão atual e quem recebe a nova, na mesma onda e no mesmo modo
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Com cerca de 1.000 pessoas por versão e desvio-padrão de 5 p.p. nas expectativas de inflação (hipotético), a menor diferença de médias detectável é de cerca de 0,6 p.p. (5% de significância, 80% de poder)
+
+--
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Repetir por várias ondas mostra se a diferença é estável. Se for, a série antiga pode ser emendada à nova
+
+
+
+
+---
+.texto[Debriefing automatizado]
+
+.pull-left2[
+.font80[
+Entrevista cognitiva em escala, com um *chatbot* no lugar do entrevistador [(Hinck et al., 2026)](https://gking.harvard.edu/debrief/)
+
+.texto2[Exemplo]: "confiança nas Forças Armadas" (EUA) tem quatro leituras: capacidade, segurança, liderança e moral. Com uma versão para cada leitura, a média vai de 3,25 a 4 (escala 1–5)
+]
+]
+
+.pull-right2[
+.font80[
+<svg aria-hidden="true" role="img" viewBox="0 0 256 512" style="height:1em;width:0.5em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M160 64c0-11.8-6.5-22.6-16.9-28.2s-23-5-32.8 1.6l-96 64C-.5 111.2-4.4 131 5.4 145.8s29.7 18.7 44.4 8.9L96 123.8V416H32c-17.7 0-32 14.3-32 32s14.3 32 32 32h96 96c17.7 0 32-14.3 32-32s-14.3-32-32-32H160V64z"/></svg> A pessoa responde; logo depois, um *chatbot* pergunta o que ela entendeu e por que escolheu aquela opção
+
+<svg aria-hidden="true" role="img" viewBox="0 0 320 512" style="height:1em;width:0.62em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M142.9 96c-21.5 0-42.2 8.5-57.4 23.8L54.6 150.6c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L40.2 74.5C67.5 47.3 104.4 32 142.9 32C223 32 288 97 288 177.1c0 38.5-15.3 75.4-42.5 102.6L109.3 416H288c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-12.9 0-24.6-7.8-29.6-19.8s-2.2-25.7 6.9-34.9L200.2 234.5c15.2-15.2 23.8-35.9 23.8-57.4c0-44.8-36.3-81.1-81.1-81.1z"/></svg> Com ~100 conversas por pergunta, um LLM agrupa as leituras e classifica cada conversa, com conferência manual
+
+<svg aria-hidden="true" role="img" viewBox="0 0 320 512" style="height:1em;width:0.62em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 64C0 46.3 14.3 32 32 32H272c13.2 0 25 8.1 29.8 20.4s1.5 26.3-8.2 35.2L162.3 208H184c75.1 0 136 60.9 136 136s-60.9 136-136 136H105.4C63 480 24.2 456 5.3 418.1l-1.9-3.8c-7.9-15.8-1.5-35 14.3-42.9s35-1.5 42.9 14.3l1.9 3.8c8.1 16.3 24.8 26.5 42.9 26.5H184c39.8 0 72-32.2 72-72s-32.2-72-72-72H80c-13.2 0-25-8.1-29.8-20.4s-1.5-26.3 8.2-35.2L189.7 96H32C14.3 96 0 81.7 0 64z"/></svg> Uma versão da pergunta para cada leitura
+
+<svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M189 77.6c7.5-16 .7-35.1-15.3-42.6s-35.1-.7-42.6 15.3L3 322.4c-4.7 9.9-3.9 21.5 1.9 30.8S21 368 32 368H256v80c0 17.7 14.3 32 32 32s32-14.3 32-32V368h32c17.7 0 32-14.3 32-32s-14.3-32-32-32H320V160c0-17.7-14.3-32-32-32s-32 14.3-32 32V304H82.4L189 77.6z"/></svg> Experimento: original e novas, de novo com *debriefing*. A leitura se concentrou? A resposta mudou?
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Repete-se 3 e 4 até alinhar. Software: [Debriefly](https://www.debriefly.net/)
+]
+]
+
+???
+O chatbot recebe o enunciado e a resposta da pessoa, e a conversa tem vários turnos. O LLM agrupa as conversas em até cinco leituras; no experimento, as versões são sorteadas, com cerca de 100 pessoas cada. Os autores rodaram tudo no CloudResearch Connect. Na pergunta de democracia (0 a 100), encontraram cinco leituras; conforme a versão, a média vai de 33 (responsividade) a 55 (instituições formais). Na pergunta militar, 71% dos homens e 40% das mulheres liam "confiança" como capacidade. A classificação automática acertou 93% a 100% nas conferências manuais.
+
+
+
+
+---
+.texto[Uma adaptação para o Brasil]
+
+&lt;div class="acd"&gt;
+&lt;div class="acd-painel acd-lateral"&gt;
+&lt;div class="acd-titulo"&gt;Antes do campo&lt;/div&gt;
+&lt;div class="acd-caixa acd-tracejada"&gt;Amostra sintética&lt;span&gt;Perfis da PNADc; um LLM responde e explica a pergunta. Testa o roteiro do &lt;em&gt;chatbot&lt;/em&gt; e antecipa leituras&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="acd-entre acd-entre-topo"&gt;&amp;rarr;&lt;/div&gt;
+&lt;div class="acd-painel acd-centro"&gt;
+&lt;div class="acd-titulo"&gt;Com pessoas (~100 por rodada)&lt;/div&gt;
+&lt;div class="acd-caixa"&gt;&lt;em&gt;Debriefing&lt;/em&gt; automatizado&lt;span&gt;Painel online ou WhatsApp, com cotas por região e escolaridade&lt;/span&gt;&lt;/div&gt;
+&lt;div class="acd-seta"&gt;&amp;darr;&lt;/div&gt;
+&lt;div class="acd-caixa"&gt;Agrupar leituras&lt;span&gt;LLM e conferência manual. Na inflação: IPCA, preço do mercado, manchete&lt;/span&gt;&lt;/div&gt;
+&lt;div class="acd-seta"&gt;&amp;darr;&lt;/div&gt;
+&lt;div class="acd-ciclo"&gt;
+&lt;div class="acd-volta"&gt;&lt;div class="acd-volta-rotulo"&gt;repetir&lt;/div&gt;&lt;/div&gt;
+&lt;div class="acd-caixa"&gt;Reescrever&lt;span&gt;Uma versão para cada leitura&lt;/span&gt;&lt;/div&gt;
+&lt;div class="acd-seta"&gt;&amp;darr;&lt;/div&gt;
+&lt;div class="acd-caixa"&gt;Experimento&lt;span&gt;Original e novas, de novo com &lt;em&gt;debriefing&lt;/em&gt;&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="acd-entre acd-entre-base"&gt;&amp;rarr;&lt;/div&gt;
+&lt;div class="acd-painel acd-lateral acd-fim"&gt;
+&lt;div class="acd-titulo"&gt;Na série&lt;/div&gt;
+&lt;div class="acd-caixa acd-serie"&gt;&lt;em&gt;Split-ballot&lt;/em&gt; na sondagem&lt;span&gt;Por várias ondas, antes de emendar ou separar a série&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+
+.font70[
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF7070;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM216 336h24V272H216c-13.3 0-24-10.7-24-24s10.7-24 24-24h48c13.3 0 24 10.7 24 24v88h8c13.3 0 24 10.7 24 24s-10.7 24-24 24H216c-13.3 0-24-10.7-24-24s10.7-24 24-24zm40-208a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></svg> A amostra sintética não substitui pessoas: respostas de LLMs têm menos variação que as humanas e mudam com o *prompt* e a versão do modelo ([Bisbee et al., 2024](https://doi.org/10.1017/pan.2024.5))
+]
+
+???
+O artigo usa só pessoas reais. A etapa sintética é uma proposta para baratear a primeira rodada: perfis montados a partir da PNADc (região, idade, escolaridade, renda) permitem testar o roteiro do chatbot em português e listar leituras candidatas antes de ir a campo. A validação, porém, depende de pessoas: só elas dizem o que entenderam. No Brasil, o WhatsApp alcança quem não responde a painéis online, e mensagens de áudio ajudam quem tem menos escolaridade.
+
+
+
+
+---
+.texto[Dados que vocês já têm]
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> .texto2[Paradados]: tempo de resposta por item, abandono, mudanças de resposta na web
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Taxa de "não sei" e de recusa por item
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> .texto2[Consistência] entre itens: o número da pergunta 11 combina com a direção da 12?
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Concentração em números redondos ao longo do tempo
+
+--
+
+.alert[<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF7070;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM216 336h24V272H216c-13.3 0-24-10.7-24-24s10.7-24 24-24h48c13.3 0 24 10.7 24 24v88h8c13.3 0 24 10.7 24 24s-10.7 24-24 24H216c-13.3 0-24-10.7-24-24s10.7-24 24-24zm40-208a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></svg> Um item com muitos "não sei", respostas lentas e inconsistências é candidato a pré-teste]
+
+
+
+
+---
+class: inverse, mline, middle, center
+background-color: #282A36
+
+# Atividade 4
+
+
+
+
+---
+.texto[Atividade 4] Pré-teste
+
+.pull-left[
+.texto2[Opção A] Entrevista cognitiva
+
+Em duplas, uma pessoa aplica as perguntas .texto2[7, 11 e 15] da Sondagem do Consumidor; a outra responde em voz alta
+
+.font90[
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> *Think-aloud* durante a resposta
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> *Probing* depois: "o que você entendeu por...?", "como chegou nesse número?"
+]
+]
+
+.pull-right[
+.texto2[Opção B] *Split-ballot*
+
+Desenhar um experimento que teste a ordem .texto2[direção antes do número] na pergunta de inflação sem quebrar a série
+
+.font90[
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Quem recebe qual versão? Em qual modo?
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Por quantas ondas manter as duas versões?
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Que resultado justificaria a mudança?
+]
+]
+
+???
+Opção A: pedir que cada dupla anote pelo menos uma interpretação inesperada por pergunta. Opção B: sortear dentro de cada estrato (capital e faixa de renda) e dentro de cada modo; manter as duas versões por seis a 12 ondas; comparar média, mediana, dispersão, "não sei" e arredondamento, não só a média.
+
+
+
+
+---
+class: inverse, mline, middle, center
+background-color: #282A36
+
+# Encerramento
+
+
+
+
+---
+.texto[Check-list para pesquisas econômicas]
+
+.font80[
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/></svg> O conceito está definido? (qual inflação, qual taxa de juros, renda bruta ou líquida)
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/></svg> O período de referência é explícito e adequado à frequência do evento?
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/></svg> As opções são exaustivas e mutuamente exclusivas? (idade, situação de trabalho)
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/></svg> Número ou faixa? As faixas acompanham a inflação?
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/></svg> A ordem do bloco é fixa e livre de perguntas sobre governo?
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/></svg> Mudanças de redação ou de modo são testadas antes de entrar na série?
+]
+
+--
+
+.alert[<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF7070;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM216 336h24V272H216c-13.3 0-24-10.7-24-24s10.7-24 24-24h48c13.3 0 24 10.7 24 24v88h8c13.3 0 24 10.7 24 24s-10.7 24-24 24H216c-13.3 0-24-10.7-24-24s10.7-24 24-24zm40-208a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></svg> O roteiro completo, com os oito eixos de avaliação, está na ementa]
+
+
+
+
+---
+.texto[A mensagem deste dia]
+
+*Surveys* são tentativas sempre imperfeitas de mensurar alvos móveis, não observáveis diretamente
+
+--
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Não há instrumento sem erro; há instrumentos cujos erros são .texto2[conhecidos, documentados e limitados]
+
+--
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Em séries históricas, o erro que se conhece e se mantém estável é menos grave do que o erro que muda sem que ninguém perceba
+
+--
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> A diferença entre um questionário bom e um ruim raramente está em uma técnica sofisticada, e quase sempre em .texto2[decisões simples tomadas com cuidado]
+    </textarea>
+<style data-target="print-only">@media screen {.remark-slide-container{display:block;}.remark-slide-scaler{box-shadow:none;}}</style>
+<script src="https://remarkjs.com/downloads/remark-latest.min.js"></script>
+<script>var slideshow = remark.create();
+if (window.HTMLWidgets) slideshow.on('afterShowSlide', function (slide) {
+  window.dispatchEvent(new Event('resize'));
+});
+(function(d) {
+  var s = d.createElement("style"), r = d.querySelector(".remark-slide-scaler");
+  if (!r) return;
+  s.type = "text/css"; s.innerHTML = "@page {size: " + r.style.width + " " + r.style.height +"; }";
+  d.head.appendChild(s);
+})(document);
+
+(function(d) {
+  var el = d.getElementsByClassName("remark-slides-area");
+  if (!el) return;
+  var slide, slides = slideshow.getSlides(), els = el[0].children;
+  for (var i = 1; i < slides.length; i++) {
+    slide = slides[i];
+    if (slide.properties.continued === "true" || slide.properties.count === "false") {
+      els[i - 1].className += ' has-continuation';
+    }
+  }
+  var s = d.createElement("style");
+  s.type = "text/css"; s.innerHTML = "@media print { .has-continuation { display: none; } }";
+  d.head.appendChild(s);
+})(document);
+// delete the temporary CSS (for displaying all slides initially) when the user
+// starts to view slides
+(function() {
+  var deleted = false;
+  slideshow.on('beforeShowSlide', function(slide) {
+    if (deleted) return;
+    var sheets = document.styleSheets, node;
+    for (var i = 0; i < sheets.length; i++) {
+      node = sheets[i].ownerNode;
+      if (node.dataset["target"] !== "print-only") continue;
+      node.parentNode.removeChild(node);
+    }
+    deleted = true;
+  });
+})();
+// add `data-at-shortcutkeys` attribute to <body> to resolve conflicts with JAWS
+// screen reader (see PR #262)
+(function(d) {
+  let res = {};
+  d.querySelectorAll('.remark-help-content table tr').forEach(tr => {
+    const t = tr.querySelector('td:nth-child(2)').innerText;
+    tr.querySelectorAll('td:first-child .key').forEach(key => {
+      const k = key.innerText;
+      if (/^[a-z]$/.test(k)) res[k] = t;  // must be a single letter (key)
+    });
+  });
+  d.body.setAttribute('data-at-shortcutkeys', JSON.stringify(res));
+})(document);
+(function() {
+  "use strict"
+  // Replace <script> tags in slides area to make them executable
+  var scripts = document.querySelectorAll(
+    '.remark-slides-area .remark-slide-container script'
+  );
+  if (!scripts.length) return;
+  for (var i = 0; i < scripts.length; i++) {
+    var s = document.createElement('script');
+    var code = document.createTextNode(scripts[i].textContent);
+    s.appendChild(code);
+    var scriptAttrs = scripts[i].attributes;
+    for (var j = 0; j < scriptAttrs.length; j++) {
+      s.setAttribute(scriptAttrs[j].name, scriptAttrs[j].value);
+    }
+    scripts[i].parentElement.replaceChild(s, scripts[i]);
+  }
+})();
+(function() {
+  var links = document.getElementsByTagName('a');
+  for (var i = 0; i < links.length; i++) {
+    if (/^(https?:)?\/\//.test(links[i].getAttribute('href'))) {
+      links[i].target = '_blank';
+    }
+  }
+})();</script>
+
+<script>
+slideshow._releaseMath = function(el) {
+  var i, text, code, codes = el.getElementsByTagName('code');
+  for (i = 0; i < codes.length;) {
+    code = codes[i];
+    if (code.parentNode.tagName !== 'PRE' && code.childElementCount === 0) {
+      text = code.textContent;
+      if (/^\\\((.|\s)+\\\)$/.test(text) || /^\\\[(.|\s)+\\\]$/.test(text) ||
+          /^\$\$(.|\s)+\$\$$/.test(text) ||
+          /^\\begin\{([^}]+)\}(.|\s)+\\end\{[^}]+\}$/.test(text)) {
+        code.outerHTML = code.innerHTML;  // remove <code></code>
+        continue;
+      }
+    }
+    i++;
+  }
+};
+slideshow._releaseMath(document);
+</script>
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+(function () {
+  var script = document.createElement('script');
+  script.type = 'text/javascript';
+  script.src  = 'https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-MML-AM_CHTML';
+  if (location.protocol !== 'file:' && /^https?:/.test(script.src))
+    script.src  = script.src.replace(/^https?:/, '');
+  document.getElementsByTagName('head')[0].appendChild(script);
+})();
+</script>
+  </body>
+</html>

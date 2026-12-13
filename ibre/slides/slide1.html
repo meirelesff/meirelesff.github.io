@@ -1,0 +1,1875 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+  <head>
+    <title>Erro total e mensuração</title>
+    <meta charset="utf-8" />
+    <meta name="author" content="Fernando Meireles" />
+    <script src="slide1_files/header-attrs-2.31/header-attrs.js"></script>
+    <link href="slide1_files/remark-css-0.0.1/default.css" rel="stylesheet" />
+    <link href="slide1_files/remark-css-0.0.1/metropolis.css" rel="stylesheet" />
+    <link href="slide1_files/remark-css-0.0.1/metropolis-fonts.css" rel="stylesheet" />
+    <link rel="stylesheet" href="slides.css" type="text/css" />
+  </head>
+  <body>
+    <textarea id="source">
+
+
+class: center, middle, inverse, title-slide
+
+
+
+.cabecalho[Workshop IBRE-FGV 12.2026 | Manhã]
+
+.title[
+# Erro total e mensuração
+]
+.subtitle[
+## Workshop de pesquisa de survey
+]
+.author[
+### Fernando Meireles
+]
+.date[
+### &lt;small&gt;IESP-UERJ&lt;/small&gt;&lt;br&gt;&lt;a href="https://bsky.app/profile/meirelesff.bsky.social"&gt;<svg aria-hidden="true" role="img" viewBox="0 0 576 512" style="height:1em;width:1.12em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M407.8 294.7c-3.3-.4-6.7-.8-10-1.3c3.4 .4 6.7 .9 10 1.3zM288 227.1C261.9 176.4 190.9 81.9 124.9 35.3C61.6-9.4 37.5-1.7 21.6 5.5C3.3 13.8 0 41.9 0 58.4S9.1 194 15 213.9c19.5 65.7 89.1 87.9 153.2 80.7c3.3-.5 6.6-.9 10-1.4c-3.3 .5-6.6 1-10 1.4C74.3 308.6-9.1 342.8 100.3 464.5C220.6 589.1 265.1 437.8 288 361.1c22.9 76.7 49.2 222.5 185.6 103.4c102.4-103.4 28.1-156-65.8-169.9c-3.3-.4-6.7-.8-10-1.3c3.4 .4 6.7 .9 10 1.3c64.1 7.1 133.6-15.1 153.2-80.7C566.9 194 576 75 576 58.4s-3.3-44.7-21.6-52.9c-15.8-7.1-40-14.9-103.2 29.8C385.1 81.9 314.1 176.4 288 227.1z"/></svg>&lt;/a&gt; &lt;a href="https://x.com/meirelesff"&gt;<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"/></svg>&lt;/a&gt; &lt;a href="https://fmeireles.com"&gt;<svg aria-hidden="true" role="img" viewBox="0 0 640 512" style="height:1em;width:1.25em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M579.8 267.7c56.5-56.5 56.5-148 0-204.5c-50-50-128.8-56.5-186.3-15.4l-1.6 1.1c-14.4 10.3-17.7 30.3-7.4 44.6s30.3 17.7 44.6 7.4l1.6-1.1c32.1-22.9 76-19.3 103.8 8.6c31.5 31.5 31.5 82.5 0 114L422.3 334.8c-31.5 31.5-82.5 31.5-114 0c-27.9-27.9-31.5-71.8-8.6-103.8l1.1-1.6c10.3-14.4 6.9-34.4-7.4-44.6s-34.4-6.9-44.6 7.4l-1.1 1.6C206.5 251.2 213 330 263 380c56.5 56.5 148 56.5 204.5 0L579.8 267.7zM60.2 244.3c-56.5 56.5-56.5 148 0 204.5c50 50 128.8 56.5 186.3 15.4l1.6-1.1c14.4-10.3 17.7-30.3 7.4-44.6s-30.3-17.7-44.6-7.4l-1.6 1.1c-32.1 22.9-76 19.3-103.8-8.6C74 372 74 321 105.5 289.5L217.7 177.2c31.5-31.5 82.5-31.5 114 0c27.9 27.9 31.5 71.8 8.6 103.9l-1.1 1.6c-10.3 14.4-6.9 34.4 7.4 44.6s34.4 6.9 44.6-7.4l1.1-1.6C433.5 260.8 427 182 377 132c-56.5-56.5-148-56.5-204.5 0L60.2 244.3z"/></svg>&lt;/a&gt; &lt;a href="mailto:fernando.meireles@iesp.uerj.br"&gt;<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M64 112c-8.8 0-16 7.2-16 16v22.1L220.5 291.7c20.7 17 50.4 17 71.1 0L464 150.1V128c0-8.8-7.2-16-16-16H64zM48 212.2V384c0 8.8 7.2 16 16 16H448c8.8 0 16-7.2 16-16V212.2L322 328.8c-38.4 31.5-93.7 31.5-132 0L48 212.2zM0 128C0 92.7 28.7 64 64 64H448c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V128z"/></svg>&lt;/a&gt;
+]
+
+
+
+
+
+---
+.texto[A mensagem deste workshop]
+
+*Surveys* são tentativas sempre imperfeitas de mensurar alvos móveis, não observáveis diretamente
+
+--
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Mesmo que desenho amostral e logística funcionem perfeitamente, há diversas formas do processo de obtenção de respostas resultar em erros
+
+
+
+
+---
+
+.left-column[
+O que são *surveys*?
+]
+
+.right-column[
+&gt; *A “survey” is a systematic method for gathering information from (a sample of) entities for the purposes of constructing quantitative descriptors of the attributes of the larger population of which the entities are members*
+
+- Groves et al. (2011)
+]
+
+
+
+
+---
+
+Uma definição geral:
+
+.alert[*Survey* é um grande e multidisciplinar grupo de técnicas de pesquisa que envolve .texto[coletar dados individuais por meio da aplicação de questionários]]
+
+&lt;br&gt;
+
+Exemplos (todos são *surveys*?):
+
+.font90[
+- Apuração de votos em um plenário
+- Pesquisa com pessoas em um shopping
+- Sondagem mensal com gerentes de indústrias
+- *Spam* de questionário de satisfação (e-bit e similares)
+]
+
+
+
+
+---
+.texto[Problemas]
+
+.pull-left[
+- Escassez de dados oficiais atualizados da população
+
+- Erros de cobertura (Censo, PNADc, cadastros de empresas, etc.)
+
+- Controle de aplicação (fraudes, etc.)
+
+- *Wording* (i.e., como perguntar sobre inflação?)
+]
+
+.pull-right[
+- *Mode effects* (telefone, internet, presencial)
+
+- Abordagem e *respondent fatigue*
+
+- *Social desirability bias* e *nonresponse bias*
+
+- Margens de erro subestimadas (e.g., *design effects*)
+]
+
+
+
+
+---
+
+A pergunta correta não seria:
+
+&gt; em meio a tantos problemas, por que ainda usar *surveys*?
+
+
+
+
+---
+.texto[Quem eu sou?] .texto2[Fernando Meireles]
+
+.pull-left[
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Professor de Ciência Política no [IESP-UERJ](https://iesp.uerj.br/)
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Coordenador do [MAPE](https://mape.org.br/) e do [DOXA](https://www.lab-doxa.org.br)
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Sócio da Quaest
+]
+
+.pull-right[
+.texto2[Pesquisa]
+
+.font90[
+- Representação política, economia política e desenvolvimento
+- Inferência causal, *machine learning* e métodos de *survey*
+]
+
+.texto2[Antes]
+
+.font90[
+- Diretor de pesquisa na Quaest (2019–21)
+- UFMG, Cebrap e EESP-FGV
+]
+]
+
+
+
+
+---
+class: foto
+background-image: url(imgs/foto1.png)
+background-size: cover
+background-position: center
+
+
+
+
+---
+class: foto
+background-image: url(imgs/foto2.jpg)
+background-size: cover
+background-position: center
+
+
+
+
+---
+.texto[Roteiro do dia]
+
+.pull-left[
+.texto2[Manhã] Erro total e mensuração
+
+.font90[
+- Qualidade, erros e o TSE
+- O processo de resposta
+- .texto2[Atividade 1]
+- Princípios de redação
+- .texto2[Atividade 2]: revisão de perguntas
+]
+]
+
+.pull-right[
+.texto2[Tarde] Erros de mensuração em pesquisas econômicas
+
+.font90[
+- Memória, números e redação de expectativas
+- .texto2[Atividade 3]: diagnóstico da Sondagem do Consumidor
+- Desejabilidade, contexto, modo e pesquisas com empresas
+- .texto2[Atividade 4]: pré-teste
+]
+]
+
+
+
+
+---
+class: inverse, mline, middle, center
+background-color: #282A36
+
+# Aquecimento
+
+
+
+
+---
+.texto[Um instrumento de 1880]
+
+.left-column[
+Em 1880, Karl Marx criou um instrumento para investigar as condições da classe trabalhadora francesa
+]
+
+.right-column[
+.font80[
+&gt; *The following hundred questions are the most important. In replies the number of the corresponding question should be given. It is not essential to reply to every question, but our recommendation is that replies should be as detailed and comprehensive as possible. The name of the working man or woman who is replying will not be published without special permission but the name and address should be given so that if necessary we can send communication.*
+]
+]
+
+
+
+
+---
+.texto[Aquecimento 1]
+
+.font90[
+- Questão 2 do instrumento do Marx
+
+&gt; *Does the shop in which you work belong to a capitalist or to a limited company? State the names of the capitalist owners or directors of the company.*
+]
+
+
+--
+
+&lt;br&gt;
+
+.texto2[Pergunta]: esta redação tem algum problema?
+
+
+
+
+---
+class: inverse, mline, middle, center
+background-color: #282A36
+
+# Qualidade e erros
+
+
+---
+
+&lt;svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"&gt;&lt;path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/&gt;&lt;/svg&gt; O .texto2[TSE] organiza os erros em dois processos [(Groves e Lyberg, 2010)](https://doi.org/10.1093/poq/nfq065)
+
+&lt;div class="tse"&gt;
+&lt;div class="tse-lado"&gt;&lt;div class="tse-titulo"&gt;Mensuração&lt;/div&gt;&lt;div class="tse-coluna"&gt;
+&lt;div class="tse-no oculto"&gt;Construto&lt;/div&gt;
+&lt;div class="tse-erro oculto"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Validade&lt;/div&gt;
+&lt;div class="tse-no oculto"&gt;Medida&lt;/div&gt;
+&lt;div class="tse-erro oculto"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Erro de mensuração&lt;/div&gt;
+&lt;div class="tse-no oculto"&gt;Resposta&lt;/div&gt;
+&lt;div class="tse-erro oculto"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Erro de processamento&lt;/div&gt;
+&lt;div class="tse-no oculto"&gt;Resposta editada&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
+&lt;div class="tse-lado"&gt;&lt;div class="tse-titulo"&gt;Representação&lt;/div&gt;&lt;div class="tse-coluna"&gt;
+&lt;div class="tse-no"&gt;População-alvo&lt;/div&gt;
+&lt;div class="tse-erro oculto"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Erro de cobertura&lt;/div&gt;
+&lt;div class="tse-no oculto"&gt;Quadro amostral&lt;/div&gt;
+&lt;div class="tse-erro oculto"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Erro amostral&lt;/div&gt;
+&lt;div class="tse-no oculto"&gt;Amostra&lt;/div&gt;
+&lt;div class="tse-erro oculto"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Erro de não-resposta&lt;/div&gt;
+&lt;div class="tse-no oculto"&gt;Respondentes&lt;/div&gt;
+&lt;div class="tse-erro oculto"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Erro de ajuste&lt;/div&gt;
+&lt;div class="tse-no oculto"&gt;Ajustes pós-coleta&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="tse-final"&gt;
+&lt;div class="tse-no oculto"&gt;Estatística do &lt;em&gt;survey&lt;/em&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+
+
+---
+count:false
+
+&lt;svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"&gt;&lt;path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/&gt;&lt;/svg&gt; O .texto2[TSE] organiza os erros em dois processos [(Groves e Lyberg, 2010)](https://doi.org/10.1093/poq/nfq065)
+
+&lt;div class="tse"&gt;
+&lt;div class="tse-lado"&gt;&lt;div class="tse-titulo"&gt;Mensuração&lt;/div&gt;&lt;div class="tse-coluna"&gt;
+&lt;div class="tse-no oculto"&gt;Construto&lt;/div&gt;
+&lt;div class="tse-erro oculto"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Validade&lt;/div&gt;
+&lt;div class="tse-no oculto"&gt;Medida&lt;/div&gt;
+&lt;div class="tse-erro oculto"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Erro de mensuração&lt;/div&gt;
+&lt;div class="tse-no oculto"&gt;Resposta&lt;/div&gt;
+&lt;div class="tse-erro oculto"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Erro de processamento&lt;/div&gt;
+&lt;div class="tse-no oculto"&gt;Resposta editada&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
+&lt;div class="tse-lado"&gt;&lt;div class="tse-titulo"&gt;Representação&lt;/div&gt;&lt;div class="tse-coluna"&gt;
+&lt;div class="tse-no"&gt;População-alvo&lt;/div&gt;
+&lt;div class="tse-erro"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Erro de cobertura&lt;/div&gt;
+&lt;div class="tse-no"&gt;Quadro amostral&lt;/div&gt;
+&lt;div class="tse-erro oculto"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Erro amostral&lt;/div&gt;
+&lt;div class="tse-no oculto"&gt;Amostra&lt;/div&gt;
+&lt;div class="tse-erro oculto"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Erro de não-resposta&lt;/div&gt;
+&lt;div class="tse-no oculto"&gt;Respondentes&lt;/div&gt;
+&lt;div class="tse-erro oculto"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Erro de ajuste&lt;/div&gt;
+&lt;div class="tse-no oculto"&gt;Ajustes pós-coleta&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="tse-final"&gt;
+&lt;div class="tse-no oculto"&gt;Estatística do &lt;em&gt;survey&lt;/em&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+
+
+---
+count:false
+
+&lt;svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"&gt;&lt;path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/&gt;&lt;/svg&gt; O .texto2[TSE] organiza os erros em dois processos [(Groves e Lyberg, 2010)](https://doi.org/10.1093/poq/nfq065)
+
+&lt;div class="tse"&gt;
+&lt;div class="tse-lado"&gt;&lt;div class="tse-titulo"&gt;Mensuração&lt;/div&gt;&lt;div class="tse-coluna"&gt;
+&lt;div class="tse-no oculto"&gt;Construto&lt;/div&gt;
+&lt;div class="tse-erro oculto"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Validade&lt;/div&gt;
+&lt;div class="tse-no oculto"&gt;Medida&lt;/div&gt;
+&lt;div class="tse-erro oculto"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Erro de mensuração&lt;/div&gt;
+&lt;div class="tse-no oculto"&gt;Resposta&lt;/div&gt;
+&lt;div class="tse-erro oculto"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Erro de processamento&lt;/div&gt;
+&lt;div class="tse-no oculto"&gt;Resposta editada&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
+&lt;div class="tse-lado"&gt;&lt;div class="tse-titulo"&gt;Representação&lt;/div&gt;&lt;div class="tse-coluna"&gt;
+&lt;div class="tse-no"&gt;População-alvo&lt;/div&gt;
+&lt;div class="tse-erro"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Erro de cobertura&lt;/div&gt;
+&lt;div class="tse-no"&gt;Quadro amostral&lt;/div&gt;
+&lt;div class="tse-erro"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Erro amostral&lt;/div&gt;
+&lt;div class="tse-no"&gt;Amostra&lt;/div&gt;
+&lt;div class="tse-erro oculto"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Erro de não-resposta&lt;/div&gt;
+&lt;div class="tse-no oculto"&gt;Respondentes&lt;/div&gt;
+&lt;div class="tse-erro oculto"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Erro de ajuste&lt;/div&gt;
+&lt;div class="tse-no oculto"&gt;Ajustes pós-coleta&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="tse-final"&gt;
+&lt;div class="tse-no oculto"&gt;Estatística do &lt;em&gt;survey&lt;/em&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+
+
+---
+count:false
+
+&lt;svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"&gt;&lt;path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/&gt;&lt;/svg&gt; O .texto2[TSE] organiza os erros em dois processos [(Groves e Lyberg, 2010)](https://doi.org/10.1093/poq/nfq065)
+
+&lt;div class="tse"&gt;
+&lt;div class="tse-lado"&gt;&lt;div class="tse-titulo"&gt;Mensuração&lt;/div&gt;&lt;div class="tse-coluna"&gt;
+&lt;div class="tse-no oculto"&gt;Construto&lt;/div&gt;
+&lt;div class="tse-erro oculto"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Validade&lt;/div&gt;
+&lt;div class="tse-no oculto"&gt;Medida&lt;/div&gt;
+&lt;div class="tse-erro oculto"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Erro de mensuração&lt;/div&gt;
+&lt;div class="tse-no oculto"&gt;Resposta&lt;/div&gt;
+&lt;div class="tse-erro oculto"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Erro de processamento&lt;/div&gt;
+&lt;div class="tse-no oculto"&gt;Resposta editada&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
+&lt;div class="tse-lado"&gt;&lt;div class="tse-titulo"&gt;Representação&lt;/div&gt;&lt;div class="tse-coluna"&gt;
+&lt;div class="tse-no"&gt;População-alvo&lt;/div&gt;
+&lt;div class="tse-erro"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Erro de cobertura&lt;/div&gt;
+&lt;div class="tse-no"&gt;Quadro amostral&lt;/div&gt;
+&lt;div class="tse-erro"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Erro amostral&lt;/div&gt;
+&lt;div class="tse-no"&gt;Amostra&lt;/div&gt;
+&lt;div class="tse-erro"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Erro de não-resposta&lt;/div&gt;
+&lt;div class="tse-no"&gt;Respondentes&lt;/div&gt;
+&lt;div class="tse-erro oculto"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Erro de ajuste&lt;/div&gt;
+&lt;div class="tse-no oculto"&gt;Ajustes pós-coleta&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="tse-final"&gt;
+&lt;div class="tse-no oculto"&gt;Estatística do &lt;em&gt;survey&lt;/em&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+
+
+---
+count:false
+
+&lt;svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"&gt;&lt;path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/&gt;&lt;/svg&gt; O .texto2[TSE] organiza os erros em dois processos [(Groves e Lyberg, 2010)](https://doi.org/10.1093/poq/nfq065)
+
+&lt;div class="tse"&gt;
+&lt;div class="tse-lado"&gt;&lt;div class="tse-titulo"&gt;Mensuração&lt;/div&gt;&lt;div class="tse-coluna"&gt;
+&lt;div class="tse-no oculto"&gt;Construto&lt;/div&gt;
+&lt;div class="tse-erro oculto"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Validade&lt;/div&gt;
+&lt;div class="tse-no oculto"&gt;Medida&lt;/div&gt;
+&lt;div class="tse-erro oculto"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Erro de mensuração&lt;/div&gt;
+&lt;div class="tse-no oculto"&gt;Resposta&lt;/div&gt;
+&lt;div class="tse-erro oculto"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Erro de processamento&lt;/div&gt;
+&lt;div class="tse-no oculto"&gt;Resposta editada&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
+&lt;div class="tse-lado"&gt;&lt;div class="tse-titulo"&gt;Representação&lt;/div&gt;&lt;div class="tse-coluna"&gt;
+&lt;div class="tse-no"&gt;População-alvo&lt;/div&gt;
+&lt;div class="tse-erro"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Erro de cobertura&lt;/div&gt;
+&lt;div class="tse-no"&gt;Quadro amostral&lt;/div&gt;
+&lt;div class="tse-erro"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Erro amostral&lt;/div&gt;
+&lt;div class="tse-no"&gt;Amostra&lt;/div&gt;
+&lt;div class="tse-erro"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Erro de não-resposta&lt;/div&gt;
+&lt;div class="tse-no"&gt;Respondentes&lt;/div&gt;
+&lt;div class="tse-erro"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Erro de ajuste&lt;/div&gt;
+&lt;div class="tse-no"&gt;Ajustes pós-coleta&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="tse-final"&gt;
+&lt;div class="tse-no oculto"&gt;Estatística do &lt;em&gt;survey&lt;/em&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+
+
+---
+count:false
+
+&lt;svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"&gt;&lt;path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/&gt;&lt;/svg&gt; O .texto2[TSE] organiza os erros em dois processos [(Groves e Lyberg, 2010)](https://doi.org/10.1093/poq/nfq065)
+
+&lt;div class="tse"&gt;
+&lt;div class="tse-lado"&gt;&lt;div class="tse-titulo"&gt;Mensuração&lt;/div&gt;&lt;div class="tse-coluna"&gt;
+&lt;div class="tse-no"&gt;Construto&lt;/div&gt;
+&lt;div class="tse-erro oculto"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Validade&lt;/div&gt;
+&lt;div class="tse-no oculto"&gt;Medida&lt;/div&gt;
+&lt;div class="tse-erro oculto"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Erro de mensuração&lt;/div&gt;
+&lt;div class="tse-no oculto"&gt;Resposta&lt;/div&gt;
+&lt;div class="tse-erro oculto"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Erro de processamento&lt;/div&gt;
+&lt;div class="tse-no oculto"&gt;Resposta editada&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
+&lt;div class="tse-lado"&gt;&lt;div class="tse-titulo"&gt;Representação&lt;/div&gt;&lt;div class="tse-coluna"&gt;
+&lt;div class="tse-no"&gt;População-alvo&lt;/div&gt;
+&lt;div class="tse-erro"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Erro de cobertura&lt;/div&gt;
+&lt;div class="tse-no"&gt;Quadro amostral&lt;/div&gt;
+&lt;div class="tse-erro"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Erro amostral&lt;/div&gt;
+&lt;div class="tse-no"&gt;Amostra&lt;/div&gt;
+&lt;div class="tse-erro"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Erro de não-resposta&lt;/div&gt;
+&lt;div class="tse-no"&gt;Respondentes&lt;/div&gt;
+&lt;div class="tse-erro"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Erro de ajuste&lt;/div&gt;
+&lt;div class="tse-no"&gt;Ajustes pós-coleta&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="tse-final"&gt;
+&lt;div class="tse-no oculto"&gt;Estatística do &lt;em&gt;survey&lt;/em&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+
+
+---
+count:false
+
+&lt;svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"&gt;&lt;path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/&gt;&lt;/svg&gt; O .texto2[TSE] organiza os erros em dois processos [(Groves e Lyberg, 2010)](https://doi.org/10.1093/poq/nfq065)
+
+&lt;div class="tse"&gt;
+&lt;div class="tse-lado"&gt;&lt;div class="tse-titulo"&gt;Mensuração&lt;/div&gt;&lt;div class="tse-coluna"&gt;
+&lt;div class="tse-no"&gt;Construto&lt;/div&gt;
+&lt;div class="tse-erro"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Validade&lt;/div&gt;
+&lt;div class="tse-no"&gt;Medida&lt;/div&gt;
+&lt;div class="tse-erro oculto"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Erro de mensuração&lt;/div&gt;
+&lt;div class="tse-no oculto"&gt;Resposta&lt;/div&gt;
+&lt;div class="tse-erro oculto"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Erro de processamento&lt;/div&gt;
+&lt;div class="tse-no oculto"&gt;Resposta editada&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
+&lt;div class="tse-lado"&gt;&lt;div class="tse-titulo"&gt;Representação&lt;/div&gt;&lt;div class="tse-coluna"&gt;
+&lt;div class="tse-no"&gt;População-alvo&lt;/div&gt;
+&lt;div class="tse-erro"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Erro de cobertura&lt;/div&gt;
+&lt;div class="tse-no"&gt;Quadro amostral&lt;/div&gt;
+&lt;div class="tse-erro"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Erro amostral&lt;/div&gt;
+&lt;div class="tse-no"&gt;Amostra&lt;/div&gt;
+&lt;div class="tse-erro"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Erro de não-resposta&lt;/div&gt;
+&lt;div class="tse-no"&gt;Respondentes&lt;/div&gt;
+&lt;div class="tse-erro"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Erro de ajuste&lt;/div&gt;
+&lt;div class="tse-no"&gt;Ajustes pós-coleta&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="tse-final"&gt;
+&lt;div class="tse-no oculto"&gt;Estatística do &lt;em&gt;survey&lt;/em&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+
+
+---
+count:false
+
+&lt;svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"&gt;&lt;path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/&gt;&lt;/svg&gt; O .texto2[TSE] organiza os erros em dois processos [(Groves e Lyberg, 2010)](https://doi.org/10.1093/poq/nfq065)
+
+&lt;div class="tse"&gt;
+&lt;div class="tse-lado"&gt;&lt;div class="tse-titulo"&gt;Mensuração&lt;/div&gt;&lt;div class="tse-coluna"&gt;
+&lt;div class="tse-no"&gt;Construto&lt;/div&gt;
+&lt;div class="tse-erro"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Validade&lt;/div&gt;
+&lt;div class="tse-no"&gt;Medida&lt;/div&gt;
+&lt;div class="tse-erro"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Erro de mensuração&lt;/div&gt;
+&lt;div class="tse-no"&gt;Resposta&lt;/div&gt;
+&lt;div class="tse-erro oculto"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Erro de processamento&lt;/div&gt;
+&lt;div class="tse-no oculto"&gt;Resposta editada&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
+&lt;div class="tse-lado"&gt;&lt;div class="tse-titulo"&gt;Representação&lt;/div&gt;&lt;div class="tse-coluna"&gt;
+&lt;div class="tse-no"&gt;População-alvo&lt;/div&gt;
+&lt;div class="tse-erro"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Erro de cobertura&lt;/div&gt;
+&lt;div class="tse-no"&gt;Quadro amostral&lt;/div&gt;
+&lt;div class="tse-erro"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Erro amostral&lt;/div&gt;
+&lt;div class="tse-no"&gt;Amostra&lt;/div&gt;
+&lt;div class="tse-erro"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Erro de não-resposta&lt;/div&gt;
+&lt;div class="tse-no"&gt;Respondentes&lt;/div&gt;
+&lt;div class="tse-erro"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Erro de ajuste&lt;/div&gt;
+&lt;div class="tse-no"&gt;Ajustes pós-coleta&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="tse-final"&gt;
+&lt;div class="tse-no oculto"&gt;Estatística do &lt;em&gt;survey&lt;/em&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+
+
+---
+count:false
+
+&lt;svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"&gt;&lt;path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/&gt;&lt;/svg&gt; O .texto2[TSE] organiza os erros em dois processos [(Groves e Lyberg, 2010)](https://doi.org/10.1093/poq/nfq065)
+
+&lt;div class="tse"&gt;
+&lt;div class="tse-lado"&gt;&lt;div class="tse-titulo"&gt;Mensuração&lt;/div&gt;&lt;div class="tse-coluna"&gt;
+&lt;div class="tse-no"&gt;Construto&lt;/div&gt;
+&lt;div class="tse-erro"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Validade&lt;/div&gt;
+&lt;div class="tse-no"&gt;Medida&lt;/div&gt;
+&lt;div class="tse-erro"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Erro de mensuração&lt;/div&gt;
+&lt;div class="tse-no"&gt;Resposta&lt;/div&gt;
+&lt;div class="tse-erro"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Erro de processamento&lt;/div&gt;
+&lt;div class="tse-no"&gt;Resposta editada&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
+&lt;div class="tse-lado"&gt;&lt;div class="tse-titulo"&gt;Representação&lt;/div&gt;&lt;div class="tse-coluna"&gt;
+&lt;div class="tse-no"&gt;População-alvo&lt;/div&gt;
+&lt;div class="tse-erro"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Erro de cobertura&lt;/div&gt;
+&lt;div class="tse-no"&gt;Quadro amostral&lt;/div&gt;
+&lt;div class="tse-erro"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Erro amostral&lt;/div&gt;
+&lt;div class="tse-no"&gt;Amostra&lt;/div&gt;
+&lt;div class="tse-erro"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Erro de não-resposta&lt;/div&gt;
+&lt;div class="tse-no"&gt;Respondentes&lt;/div&gt;
+&lt;div class="tse-erro"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Erro de ajuste&lt;/div&gt;
+&lt;div class="tse-no"&gt;Ajustes pós-coleta&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="tse-final"&gt;
+&lt;div class="tse-no oculto"&gt;Estatística do &lt;em&gt;survey&lt;/em&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+
+
+---
+count:false
+
+&lt;svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"&gt;&lt;path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/&gt;&lt;/svg&gt; O .texto2[TSE] organiza os erros em dois processos [(Groves e Lyberg, 2010)](https://doi.org/10.1093/poq/nfq065)
+
+&lt;div class="tse"&gt;
+&lt;div class="tse-lado"&gt;&lt;div class="tse-titulo"&gt;Mensuração&lt;/div&gt;&lt;div class="tse-coluna"&gt;
+&lt;div class="tse-no"&gt;Construto&lt;/div&gt;
+&lt;div class="tse-erro"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Validade&lt;/div&gt;
+&lt;div class="tse-no"&gt;Medida&lt;/div&gt;
+&lt;div class="tse-erro"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Erro de mensuração&lt;/div&gt;
+&lt;div class="tse-no"&gt;Resposta&lt;/div&gt;
+&lt;div class="tse-erro"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Erro de processamento&lt;/div&gt;
+&lt;div class="tse-no"&gt;Resposta editada&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
+&lt;div class="tse-lado"&gt;&lt;div class="tse-titulo"&gt;Representação&lt;/div&gt;&lt;div class="tse-coluna"&gt;
+&lt;div class="tse-no"&gt;População-alvo&lt;/div&gt;
+&lt;div class="tse-erro"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Erro de cobertura&lt;/div&gt;
+&lt;div class="tse-no"&gt;Quadro amostral&lt;/div&gt;
+&lt;div class="tse-erro"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Erro amostral&lt;/div&gt;
+&lt;div class="tse-no"&gt;Amostra&lt;/div&gt;
+&lt;div class="tse-erro"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Erro de não-resposta&lt;/div&gt;
+&lt;div class="tse-no"&gt;Respondentes&lt;/div&gt;
+&lt;div class="tse-erro"&gt;&lt;svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF5555;overflow:visible;position:relative;"&gt;&lt;path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/&gt;&lt;/svg&gt; Erro de ajuste&lt;/div&gt;
+&lt;div class="tse-no"&gt;Ajustes pós-coleta&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="tse-final"&gt;
+&lt;div class="tse-no"&gt;Estatística do &lt;em&gt;survey&lt;/em&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+
+
+
+
+---
+.texto[Tradução dos tipos de erro de mensuração]
+
+.tabela-cheia[
+.font70[
+| Inglês | Português | Exemplo em uma sondagem |
+|:-------|:----------|:-----------------------|
+| *Wording effects* | Efeitos de redação | "Inflação" vs. "preços em geral" |
+| *Recall error* | Erro de memória | Esquecer um bico na renda do mês |
+| *Telescoping* | Efeito telescópio | Compra antiga contada no período |
+| *Rounding* (*heaping*) | Arredondamento | Expectativa de inflação em 5% ou 10% |
+| *Satisficing* | Esforço mínimo | Responder "igual" para terminar logo |
+| *Acquiescence* | Aquiescência | Concordar com qualquer afirmação |
+| *Social desirability* | Desejabilidade social | Declarar menos dívida ou aposta |
+| *Context effects* | Efeitos de contexto | Pergunta anterior muda a resposta |
+| *Mode effects* | Efeitos de modo | Mais "igual" na internet do que no telefone |
+| *Interviewer effects* | Efeitos de entrevistador | Resposta muda com o entrevistador |
+]
+]
+
+
+
+
+
+---
+.texto2[Erros] nada mais são do que .texto2[diferenças] entre .texto2[estimativa] amostral e .texto2[parâmetro] populacional:
+
+A qualidade de uma pesquisa depende da proximidade entre `\(\bar{y}\)` e `\(\bar{Y}\)`:
+
+$$
+Erro_{\text{total}} = \bar{y} - \bar{Y}
+$$
+
+
+
+
+---
+Uma forma teórica de quantificar o erro total para uma estatística específica:
+
+- .texto2[Erro quadrático médio] (MSE), que combina .texto2[viés] e .texto2[variância]
+
+$$
+\text{MSE}(\bar{y}) = \text{Var}(\bar{y}) + [\text{Viés}(\bar{y})]^2
+$$
+
+- `\(\text{Var}(\bar{y})\)`: erro aleatório (dispersão)
+- `\(\text{Viés}(\bar{y})\)`: erro sistemático (tendência central)
+
+.alert[
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF7070;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM216 336h24V272H216c-13.3 0-24-10.7-24-24s10.7-24 24-24h48c13.3 0 24 10.7 24 24v88h8c13.3 0 24 10.7 24 24s-10.7 24-24 24H216c-13.3 0-24-10.7-24-24s10.7-24 24-24zm40-208a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></svg> MSE é um conceito teórico; não é possível estimá-lo
+]
+
+
+
+
+---
+class: inverse, mline, middle, center
+background-color: #282A36
+
+# Mensuração
+
+
+
+
+---
+.texto[Erros de mensuração]
+
+.pull-left[
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> .texto2[Erro de mensuração]: quando a resposta coletada `\(y_i\)` difere do valor verdadeiro `\(Y_i\)`
+
+.font90[
+Exemplos:
+- Entender "renda" como salário líquido
+- Esquecer um bico
+- Chutar "10%" para a inflação
+- Declarar menos renda por medo
+- Responder "igual" para terminar logo
+]
+]
+
+.pull-right[
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> .texto2[Erro de processamento]: é culpa do estagiário
+
+.font90[
+Exemplos:
+- Codificação errada de respostas abertas
+- R$ 2.500 lido como 2,5
+- Erro de código ou de sintaxe; etc.
+]
+]
+
+
+
+
+---
+.texto[Erro de processamento]
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Um exemplo real: códigos de uma pergunta sobre o rodízio de carros em São Paulo (Datafolha, via [Cesop](https://www.cesop.unicamp.br/por/banco_de_dados/v/922))
+
+&gt; No dia em que o final de seu carro estiver proibido de circular, você vai:
+
+.font80[
+.pull-left[
+- 1 Usar outro carro
+- 2 Pegar carona
+- 3 Usar transporte coletivo
+- 11 Pegar carona / usar táxi
+- 13 Pegar carona / usar táxi / usar transporte coletivo
+]
+
+.pull-right[
+- 21 Usar outro carro / usar transporte coletivo
+- 22 Usar outro carro / usar transporte coletivo / usar táxi
+- 33 Qualquer uma dessas opções
+- 35 Qualquer uma dessas menos desrespeitar o rodízio
+- ... (36 códigos no total)
+]
+]
+
+
+
+
+---
+.texto[Validade e confiabilidade]
+
+.pull-left[
+.texto2[Validade]
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> A pergunta mede o construto que queremos medir?
+
+.font90[
+- "Classe social" mede renda, consumo ou identidade?
+- "Inflação" mede o IPCA ou o preço do supermercado?
+]
+]
+
+.pull-right[
+.texto2[Confiabilidade]
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> A mesma pessoa, nas mesmas condições, daria a mesma resposta?
+
+.font90[
+- Perguntas vagas geram respostas instáveis
+- Instabilidade aparece como variância
+]
+]
+
+.alert[<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF7070;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM216 336h24V272H216c-13.3 0-24-10.7-24-24s10.7-24 24-24h48c13.3 0 24 10.7 24 24v88h8c13.3 0 24 10.7 24 24s-10.7 24-24 24H216c-13.3 0-24-10.7-24-24s10.7-24 24-24zm40-208a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></svg> Uma pergunta pode ser confiável e inválida: medir com precisão a coisa errada]
+
+
+
+
+---
+class: inverse, mline, middle, center
+background-color: #282A36
+
+# O processo de resposta
+
+
+
+
+---
+A .texto[parte que vem agora] é sobre o que respostas a *surveys* significam. Veremos:
+
+.font90[
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> *Surveys* são, antes de tudo, interações que provocam um processo cognitivo de recuperação e processamento de informações
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> A maioria das pessoas não tem estruturas latentes, ou reais e fixas, sobre a maioria dos objetos de atitude ([Converse 1964](https://www.tandfonline.com/doi/pdf/10.1080/08913810608443650))
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> A formação de respostas é plausivelmente um processo *on the spot*, que depende de *priming*, *framing* e, mais importante, da capacidade de recuperação de informações ([Zaller e Feldman 1992](https://www.jstor.org/stable/2111583))
+
+- Respostas a um *survey*, portanto, são o resultado de um processo com um .texto2[componente estocástico]
+]
+
+
+
+
+---
+.texto[Uma interação]
+
+.pull-left[
+.font90[
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Um *survey* é uma conversa em que não dá para pedir esclarecimentos: quem responde tenta inferir o que o pesquisador quer saber
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Por isso, .texto2[tudo no instrumento é informação]: enunciado, ordem das perguntas, opções de resposta, patrocinador
+]
+]
+
+.pull-right[
+Um exemplo [(Schwarz et al. 1985)](https://doi.org/10.1086/268936): quantas horas por dia você assiste TV?
+
+.font90[
+- Opções de "até meia hora" a "mais de 2,5 horas": .texto2[16%] dizem mais de 2,5 horas
+- Opções de "até 2,5 horas" a "mais de 4,5 horas": .texto2[38%]
+]
+]
+
+.alert[<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF7070;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM216 336h24V272H216c-13.3 0-24-10.7-24-24s10.7-24 24-24h48c13.3 0 24 10.7 24 24v88h8c13.3 0 24 10.7 24 24s-10.7 24-24 24H216c-13.3 0-24-10.7-24-24s10.7-24 24-24zm40-208a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></svg> Faixas de renda e de inflação também dizem o que é "normal"]
+
+
+
+
+
+---
+.texto[Não-atitudes]
+
+.pull-left[
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Sem opiniões estruturadas, responder a um *survey* gera respostas aleatórias e *item nonresponse*
+
+.font90[
+- Quantas pessoas têm opinião formada sobre o nível da Selic?
+- E sobre a inflação de daqui a três anos?
+]
+]
+
+.pull-right[
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Ainda assim, quase todo mundo responde quando perguntado
+
+.font90[
+- .texto2[A pergunta cria a resposta]
+- O que a pessoa lembra na hora pesa mais do que o que ela sabe
+]
+]
+
+
+
+
+
+---
+.texto[Repertórios de informação]
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> No modelo .texto2[Receive-Accept-Sample] [(Zaller 1992)](https://www.cambridge.org/core/books/nature-and-origins-of-mass-opinion/70B1485D3A9CFF55ADCCDD42FC7E926A), respostas saem do que está disponível na memória:
+
+.pull-c-left[
+<svg aria-hidden="true" role="img" viewBox="0 0 256 512" style="height:1em;width:0.5em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M160 64c0-11.8-6.5-22.6-16.9-28.2s-23-5-32.8 1.6l-96 64C-.5 111.2-4.4 131 5.4 145.8s29.7 18.7 44.4 8.9L96 123.8V416H32c-17.7 0-32 14.3-32 32s14.3 32 32 32h96 96c17.7 0 32-14.3 32-32s-14.3-32-32-32H160V64z"/></svg> .texto2[Recebe]
+- Informações chegam em proporção à atenção ao tema
+]
+
+.pull-c-center[
+<svg aria-hidden="true" role="img" viewBox="0 0 320 512" style="height:1em;width:0.62em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M142.9 96c-21.5 0-42.2 8.5-57.4 23.8L54.6 150.6c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L40.2 74.5C67.5 47.3 104.4 32 142.9 32C223 32 288 97 288 177.1c0 38.5-15.3 75.4-42.5 102.6L109.3 416H288c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-12.9 0-24.6-7.8-29.6-19.8s-2.2-25.7 6.9-34.9L200.2 234.5c15.2-15.2 23.8-35.9 23.8-57.4c0-44.8-36.3-81.1-81.1-81.1z"/></svg> .texto2[Aceita]
+- A pessoa aceita o que é consistente com suas predisposições
+]
+
+.pull-c-right[
+<svg aria-hidden="true" role="img" viewBox="0 0 320 512" style="height:1em;width:0.62em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 64C0 46.3 14.3 32 32 32H272c13.2 0 25 8.1 29.8 20.4s1.5 26.3-8.2 35.2L162.3 208H184c75.1 0 136 60.9 136 136s-60.9 136-136 136H105.4C63 480 24.2 456 5.3 418.1l-1.9-3.8c-7.9-15.8-1.5-35 14.3-42.9s35-1.5 42.9 14.3l1.9 3.8c8.1 16.3 24.8 26.5 42.9 26.5H184c39.8 0 72-32.2 72-72s-32.2-72-72-72H80c-13.2 0-25-8.1-29.8-20.4s-1.5-26.3 8.2-35.2L189.7 96H32C14.3 96 0 81.7 0 64z"/></svg> .texto2[Sorteia]
+- Ao responder, usa o que está à mão (*top of the head*), ponderado por saliência
+]
+
+.alert[<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF7070;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM216 336h24V272H216c-13.3 0-24-10.7-24-24s10.7-24 24-24h48c13.3 0 24 10.7 24 24v88h8c13.3 0 24 10.7 24 24s-10.7 24-24 24H216c-13.3 0-24-10.7-24-24s10.7-24 24-24zm40-208a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></svg> Um índice pode mudar porque mudou o que está saliente (e.g., uma manchete), e não a situação econômica]
+
+
+
+
+
+---
+.texto[Tendência central e ruído]
+
+.pull-left2[
+.font90[
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Cada pessoa tem uma .texto2[tendência central] e uma .texto2[variação aleatória] em suas respostas
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> As duas tendem a dizer "vai piorar"; quem acompanha pouco a economia diz "vai melhorar" com mais frequência
+]
+]
+
+.pull-right2[
+&lt;img src="slide1_files/figure-html/unnamed-chunk-1-1.svg" alt="" style="display: block; margin: auto;" /&gt;
+]
+
+
+
+
+
+---
+.texto[O processo]
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Respondentes passam por etapas cognitivas para responder [(Tourangeau e Rasinski, 1988)](https://psycnet.apa.org/record/1989-14082-001):
+
+.pull-c-left[
+<svg aria-hidden="true" role="img" viewBox="0 0 256 512" style="height:1em;width:0.5em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M160 64c0-11.8-6.5-22.6-16.9-28.2s-23-5-32.8 1.6l-96 64C-.5 111.2-4.4 131 5.4 145.8s29.7 18.7 44.4 8.9L96 123.8V416H32c-17.7 0-32 14.3-32 32s14.3 32 32 32h96 96c17.7 0 32-14.3 32-32s-14.3-32-32-32H160V64z"/></svg> .texto2[Compreensão]
+- Entender o enunciado da pergunta
+]
+
+.pull-c-center[
+<svg aria-hidden="true" role="img" viewBox="0 0 320 512" style="height:1em;width:0.62em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M142.9 96c-21.5 0-42.2 8.5-57.4 23.8L54.6 150.6c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L40.2 74.5C67.5 47.3 104.4 32 142.9 32C223 32 288 97 288 177.1c0 38.5-15.3 75.4-42.5 102.6L109.3 416H288c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-12.9 0-24.6-7.8-29.6-19.8s-2.2-25.7 6.9-34.9L200.2 234.5c15.2-15.2 23.8-35.9 23.8-57.4c0-44.8-36.3-81.1-81.1-81.1z"/></svg> .texto2[Recuperação]
+- Buscar na memória informações necessárias
+]
+
+.pull-c-right[
+<svg aria-hidden="true" role="img" viewBox="0 0 320 512" style="height:1em;width:0.62em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 64C0 46.3 14.3 32 32 32H272c13.2 0 25 8.1 29.8 20.4s1.5 26.3-8.2 35.2L162.3 208H184c75.1 0 136 60.9 136 136s-60.9 136-136 136H105.4C63 480 24.2 456 5.3 418.1l-1.9-3.8c-7.9-15.8-1.5-35 14.3-42.9s35-1.5 42.9 14.3l1.9 3.8c8.1 16.3 24.8 26.5 42.9 26.5H184c39.8 0 72-32.2 72-72s-32.2-72-72-72H80c-13.2 0-25-8.1-29.8-20.4s-1.5-26.3 8.2-35.2L189.7 96H32C14.3 96 0 81.7 0 64z"/></svg> .texto2[Julgamento]
+- Avaliar e sintetizar informações
+
+<svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M189 77.6c7.5-16 .7-35.1-15.3-42.6s-35.1-.7-42.6 15.3L3 322.4c-4.7 9.9-3.9 21.5 1.9 30.8S21 368 32 368H256v80c0 17.7 14.3 32 32 32s32-14.3 32-32V368h32c17.7 0 32-14.3 32-32s-14.3-32-32-32H320V160c0-17.7-14.3-32-32-32s-32 14.3-32 32V304H82.4L189 77.6z"/></svg> .texto2[Relato]
+- Mapear julgamento para resposta
+]
+
+
+
+
+---
+count:false
+.texto[O processo]
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Um exemplo: *"Na sua opinião, de quanto será a inflação brasileira nos próximos 12 meses?"*
+
+.pull-c-left[
+<svg aria-hidden="true" role="img" viewBox="0 0 256 512" style="height:1em;width:0.5em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M160 64c0-11.8-6.5-22.6-16.9-28.2s-23-5-32.8 1.6l-96 64C-.5 111.2-4.4 131 5.4 145.8s29.7 18.7 44.4 8.9L96 123.8V416H32c-17.7 0-32 14.3-32 32s14.3 32 32 32h96 96c17.7 0 32-14.3 32-32s-14.3-32-32-32H160V64z"/></svg> .texto2[Compreensão]
+- Inflação de quê? Do IPCA? Dos preços que eu pago?
+]
+
+.pull-c-center[
+<svg aria-hidden="true" role="img" viewBox="0 0 320 512" style="height:1em;width:0.62em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M142.9 96c-21.5 0-42.2 8.5-57.4 23.8L54.6 150.6c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L40.2 74.5C67.5 47.3 104.4 32 142.9 32C223 32 288 97 288 177.1c0 38.5-15.3 75.4-42.5 102.6L109.3 416H288c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-12.9 0-24.6-7.8-29.6-19.8s-2.2-25.7 6.9-34.9L200.2 234.5c15.2-15.2 23.8-35.9 23.8-57.4c0-44.8-36.3-81.1-81.1-81.1z"/></svg> .texto2[Recuperação]
+- O preço do café, o aluguel, uma notícia na TV
+]
+
+.pull-c-right[
+<svg aria-hidden="true" role="img" viewBox="0 0 320 512" style="height:1em;width:0.62em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 64C0 46.3 14.3 32 32 32H272c13.2 0 25 8.1 29.8 20.4s1.5 26.3-8.2 35.2L162.3 208H184c75.1 0 136 60.9 136 136s-60.9 136-136 136H105.4C63 480 24.2 456 5.3 418.1l-1.9-3.8c-7.9-15.8-1.5-35 14.3-42.9s35-1.5 42.9 14.3l1.9 3.8c8.1 16.3 24.8 26.5 42.9 26.5H184c39.8 0 72-32.2 72-72s-32.2-72-72-72H80c-13.2 0-25-8.1-29.8-20.4s-1.5-26.3 8.2-35.2L189.7 96H32C14.3 96 0 81.7 0 64z"/></svg> .texto2[Julgamento]
+- Repetir o ano passado? Piorar?
+
+<svg aria-hidden="true" role="img" viewBox="0 0 384 512" style="height:1em;width:0.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M189 77.6c7.5-16 .7-35.1-15.3-42.6s-35.1-.7-42.6 15.3L3 322.4c-4.7 9.9-3.9 21.5 1.9 30.8S21 368 32 368H256v80c0 17.7 14.3 32 32 32s32-14.3 32-32V368h32c17.7 0 32-14.3 32-32s-14.3-32-32-32H320V160c0-17.7-14.3-32-32-32s-32 14.3-32 32V304H82.4L189 77.6z"/></svg> .texto2[Relato]
+- "Uns 10%"
+]
+
+
+
+
+---
+Não existe uma teoria unificada de respostas, mas abordagens enfatizam dois tipos possíveis de processos [Krosnick (1991)](https://onlinelibrary.wiley.com/doi/abs/10.1002/acp.2350050305):
+
+- .texto2[Otimizar]: quando pessoas respondem cuidadosa e completamente no mínimo de tempo
+
+- .texto2[*Satisficing*]: quando usam atalhos ou dão respostas sem muito esforço
+
+
+
+
+---
+.pull-left[
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> *Satisficing*: minimizar esforço `\(\rightarrow\)` imprecisões
+
+.font90[
+- Responder perguntas rapidamente, sem muito tempo para pensar
+- Aderir às primeiras opções de resposta razoáveis (e.g., `Sim`, `Muito`)
+- Optar por alternativas modais ou pontos médios (e.g., `5`, `10`, `Igual`)
+- Ignorar perguntas difíceis ou complexas
+- Responder "não sei" com frequência mesmo que não seja uma alternativa
+]
+]
+
+.pull-right[
+&lt;br&gt;
+.texto[Outra definição]
+
+.alert[
+Temos *satisficing* quando qualquer uma das quatro etapas do processo de resposta é afetada
+]
+]
+
+
+
+
+---
+
+Do [Krosnick (1991)](https://onlinelibrary.wiley.com/doi/abs/10.1002/acp.2350050305):
+
+.font90[
+&gt; *Despite the number and variety of these motives [interviewers have to respond], however, they probably lose their potency relatively quickly during a survey interview. Respondents are likely to satisfy whatever desires motivate them to participate just a short way into an interview, and .grifo[they are likely to become increasingly fatigued, disinterested, impatient, and distracted as the interview progresses]. This situation presents respondents with a dilemma. Their motivation to work hard has evaporated, and the cognitive costs of hard work have become increasingly burdensome.*
+]
+
+--
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> .texto2[A verdade]: responder *surveys* geralmente é chato e não nos dá sequer uma bala. Agora imagine responder o mesmo questionário todo mês
+
+
+
+
+---
+.pull-left2[
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Causas mais comuns:
+
+.font90[
+- *Survey* chato ou repetitivo
+- Complexidade excessiva nas questões
+- Tempo e situação de aplicação
+]
+]
+
+.pull-right2[
+Uma ideia da probabilidade de termos *satisficing* nas respostas de uma pessoa:
+
+.font90[
+$$
+P(\text{Satisficing}) =  \frac{\text{Dificuldade}}{\text{Habilidade} \times \text{Motivação}}
+$$
+]
+
+]
+
+
+
+
+---
+count:false
+.pull-left2[
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Causas mais comuns:
+
+.font90[
+- *Survey* chato ou repetitivo
+- Complexidade excessiva nas questões
+- Tópico que incentiva respostas desejáveis (e.g., renda, dívidas, apostas)
+- Tempo de aplicação
+]
+]
+
+
+.pull-right2[
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> .texto2[Probabilidade de *satisficing*]:
+
+
+| | .texto[Motivação baixa] | .texto[Motivação alta] |
+|-----------------|-----------------|----------------|
+| .texto[Habilidade baixa] | Maior | Média |
+| .texto[Habilidade alta] | Média| Menor |
+]
+
+
+
+
+---
+.texto[Solução?]
+
+--
+
+Desenhar questionários de forma a incentivar .texto2[otimização], que é o oposto de .texto2[satisficing]. Podemos controlar três aspectos em diferentes medidas:
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> .texto2[Compreensão], reduzindo a dificuldade do instrumento
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> .texto2[Recuperação], oferecendo *cues*, exemplos e guias
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> .texto2[Motivação], tornando a interação mais interessante (e mais curta)
+
+
+
+
+---
+class: inverse, mline, middle, center
+background-color: #282A36
+
+# Atividade 1
+
+
+
+
+---
+.texto[Atividade 1] Qual é o erro?
+
+Uma pesquisa pergunta a trabalhadores por conta própria:
+
+.font90[
+&gt; *Qual foi a sua renda no mês passado?*
+]
+
+E anota o valor informado. Em grupos:
+
+.font90[
+<svg aria-hidden="true" role="img" viewBox="0 0 256 512" style="height:1em;width:0.5em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M160 64c0-11.8-6.5-22.6-16.9-28.2s-23-5-32.8 1.6l-96 64C-.5 111.2-4.4 131 5.4 145.8s29.7 18.7 44.4 8.9L96 123.8V416H32c-17.7 0-32 14.3-32 32s14.3 32 32 32h96 96c17.7 0 32-14.3 32-32s-14.3-32-32-32H160V64z"/></svg> Em que etapa do processo de resposta (compreensão, recuperação, julgamento ou relato) essa pergunta pode falhar?
+
+<svg aria-hidden="true" role="img" viewBox="0 0 320 512" style="height:1em;width:0.62em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M142.9 96c-21.5 0-42.2 8.5-57.4 23.8L54.6 150.6c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L40.2 74.5C67.5 47.3 104.4 32 142.9 32C223 32 288 97 288 177.1c0 38.5-15.3 75.4-42.5 102.6L109.3 416H288c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-12.9 0-24.6-7.8-29.6-19.8s-2.2-25.7 6.9-34.9L200.2 234.5c15.2-15.2 23.8-35.9 23.8-57.4c0-44.8-36.3-81.1-81.1-81.1z"/></svg> Qual a provável .texto2[direção do viés]?
+
+<svg aria-hidden="true" role="img" viewBox="0 0 320 512" style="height:1em;width:0.62em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 64C0 46.3 14.3 32 32 32H272c13.2 0 25 8.1 29.8 20.4s1.5 26.3-8.2 35.2L162.3 208H184c75.1 0 136 60.9 136 136s-60.9 136-136 136H105.4C63 480 24.2 456 5.3 418.1l-1.9-3.8c-7.9-15.8-1.5-35 14.3-42.9s35-1.5 42.9 14.3l1.9 3.8c8.1 16.3 24.8 26.5 42.9 26.5H184c39.8 0 72-32.2 72-72s-32.2-72-72-72H80c-13.2 0-25-8.1-29.8-20.4s-1.5-26.3 8.2-35.2L189.7 96H32C14.3 96 0 81.7 0 64z"/></svg> Como reescrever a pergunta?
+]
+
+???
+Mensuração: compreensão (bruta ou líquida? descontando custos do negócio?), recuperação (renda variável, mês passado), julgamento (média vs. último mês). Viés provável: depende; omissão de rendas irregulares tende a subestimar.
+
+
+
+
+
+---
+class: inverse, mline, middle, center
+background-color: #282A36
+
+# Princípios de redação
+
+
+
+
+---
+.texto[Formulação]
+
+.pull-left[
+Os .texto2[princípios gerais de escrita de perguntas:]
+.font90[
+- Simplicidade
+- Especificidade (o quê, de quem, em que período, *anchors*)
+- Instruções
+- Exemplos
+]
+]
+
+.pull-right[
+.texto2[Evitar:]
+.font90[
+- Conceitos vagos ("classe", "situação", "daqui para frente")
+- Negativas (nunca, nunca usar dupla negação)
+- Duas perguntas em uma (*double-barreled*)
+- Redação complexa e longa
+]
+
+.alert[<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF7070;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM216 336h24V272H216c-13.3 0-24-10.7-24-24s10.7-24 24-24h48c13.3 0 24 10.7 24 24v88h8c13.3 0 24 10.7 24 24s-10.7 24-24 24H216c-13.3 0-24-10.7-24-24s10.7-24 24-24zm40-208a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></svg> Pré-teste, feito idealmente com uma pessoa de cada segmento, é o ideal pra testar redações]
+]
+
+
+
+
+---
+.texto[Check-list de redação]
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/></svg> Univocidade: palavras com único significado
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/></svg> Uniformidade: entendimento consistente entre pessoas
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/></svg> Economia: o mínimo necessário de palavras
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/></svg> Simplicidade: palavras familiares
+
+--
+
+&lt;br&gt;
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> "Juros" passa no teste? E "poder de compra"? E "bens de consumo durável"?
+
+
+
+
+---
+.texto[Memória]
+
+.texto2[Estratégias simples:]
+
+.font90[
+- Reduzir o intervalo de tempo objeto da pergunta
+    - Exemplo: "nos últimos 30 dias" em vez de "costuma"
+
+- Dividir perguntas complexas em partes menores (aka decomposição e *branching*)
+    - Exemplo: gastos totais `\(\rightarrow\)` gastos com alimentação, transporte, aluguel...
+
+- *Cues*: ganchos ou frases que ajudam a puxar itens da memória
+    - Exemplo: "incluindo salários, bicos, aposentadoria, pensão..."
+
+- Organizar perguntas de forma cronológica
+]
+
+
+
+
+---
+Depois de pensar nas questões, há a decisão de formato e quantidade de opções de resposta. Isso importa:
+
+.pull-left[
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Múltiplos itens, referências muito diferentes, escalas com pontos não convencionais, etc., dificultam a tradução do julgamento em relato
+]
+
+.pull-right[
+Outras recomendações:
+.font80[
+- Preferir opções simétricas (e.g., melhor-pior, concordo-discordo)
+- Ordenar opções de forma lógica, com o ponto médio no meio
+- Preferir escalas de 3, 5 e 7 pontos
+    - Melhor: usar *follow-up* para fazer *branching*
+- Criar alternativas exaustivas e exclusivas
+- Evitar ler em voz alta opções de saída (e.g., "não sei", "não lembro", "prefiro não dizer")
+]
+]
+
+
+
+
+---
+.texto2[Escalas]
+
+Há basicamente dois tipos:
+
+.pull-left[
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> .texto2[Bipolares], e.g. vai melhorar ↔ vai piorar
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> .texto2[Unipolares] (termômetros), e.g. nada difícil ↔ extremamente difícil
+]
+
+.pull-right[
+Ponto médio (e.g., `Igual`, `Normal`, `nem um nem outro`) nem sempre é ruim, especialmente quando o que é perguntado permite uma opção verdadeiramente intermediária
+]
+
+.alert[<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF7070;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM216 336h24V272H216c-13.3 0-24-10.7-24-24s10.7-24 24-24h48c13.3 0 24 10.7 24 24v88h8c13.3 0 24 10.7 24 24s-10.7 24-24 24H216c-13.3 0-24-10.7-24-24s10.7-24 24-24zm40-208a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></svg> Para dimensões com métrica natural (e.g., idade, horas, reais), melhor perguntar o número diretamente]
+
+
+
+
+---
+.texto[Alguns exemplos]
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> *Neste momento, a situação financeira de sua família está:*
+
+.pull-left[
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#2ECC40;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/></svg> .texto2[Escala menor]
+
+.font90[
+- 1 Muito boa
+- 2 Boa
+- 3 Normal
+- 4 Ruim
+- 5 Muito ruim
+- (Não sabe)
+]
+]
+
+.pull-right[
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF4136;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM175 175c9.4-9.4 24.6-9.4 33.9 0l47 47 47-47c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9l-47 47 47 47c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-47-47-47 47c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l47-47-47-47c-9.4-9.4-9.4-24.6 0-33.9z"/></svg> .texto2[Escala maior]
+.font90[
+- 1 Ótima
+- 2 Boa
+- 3 Melhor do que regular
+- 4 Regular
+- 5 Pior do que regular
+- 6 Ruim
+- 7 Péssima
+- (Não sabe)
+]
+]
+
+
+
+
+---
+.texto[Alguns exemplos]
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> *O quanto você está satisfeito com a sua renda atual?*
+
+.pull-left[
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#2ECC40;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/></svg> .texto2[Rótulos definindo pólos]
+
+.font90[
+- 1 Nada satisfeito
+- 2
+- 3
+- 4
+- 5 Totalmente satisfeito
+]
+]
+
+.pull-right[
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF4136;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM175 175c9.4-9.4 24.6-9.4 33.9 0l47 47 47-47c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9l-47 47 47 47c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-47-47-47 47c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l47-47-47-47c-9.4-9.4-9.4-24.6 0-33.9z"/></svg> .texto2[Escala longa, sem rótulos]
+.font90[
+.pull-left[
+- 1
+- 2
+- 3
+- 4
+- 5
+]
+
+.pull-right[
+- 6
+- 7
+- 8
+- 9
+- 10
+]
+
+]
+]
+
+
+
+
+---
+.texto[Pontos e ponto médio]
+
+.pull-left[
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Escalas .texto2[bipolares] funcionam bem com 7 pontos; .texto2[unipolares], com 5 [(Krosnick 2018)](https://link.springer.com/chapter/10.1007/978-3-319-54395-6_53)
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> O ponto médio, quando tem sentido substantivo (e.g., "vai ficar igual"), melhora a qualidade da medida
+]
+
+.pull-right[
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> .texto2[Branching]: primeiro a direção, depois a intensidade
+
+.font90[
+- Vai melhorar, piorar ou ficar igual? `\(\rightarrow\)` (Se melhorar) Muito ou um pouco?
+- Bom para telefone, em que a pessoa não vê a escala
+]
+]
+
+
+
+
+---
+.texto[Rótulos e quantificadores]
+
+.pull-left[
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Rotular todos os pontos deixa claro o que cada um significa
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Quantificadores vagos ("às vezes", "frequentemente", "de vez em quando") variam de pessoa para pessoa
+]
+
+.pull-right[
+Do [Krosnick (2018)](https://link.springer.com/chapter/10.1007/978-3-319-54395-6_53):
+
+&gt; *If what you want is a number, just ask for the number*
+
+- Quantas vezes, nos últimos 30 dias?
+- Quantas horas, na última semana?
+]
+
+
+
+
+---
+.texto[Abertas vs. fechadas]
+
+.pull-left[
+.texto2[Abertas]
+.font90[
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/></svg> Incentivam memória e julgamento tende a ser em voz alta
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/></svg> Corta a etapa do relato
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF7070;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM175 175c9.4-9.4 24.6-9.4 33.9 0l47 47 47-47c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9l-47 47 47 47c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-47-47-47 47c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l47-47-47-47c-9.4-9.4-9.4-24.6 0-33.9z"/></svg> Levam mais tempo
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF7070;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM175 175c9.4-9.4 24.6-9.4 33.9 0l47 47 47-47c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9l-47 47 47 47c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-47-47-47 47c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l47-47-47-47c-9.4-9.4-9.4-24.6 0-33.9z"/></svg> Codificação é difícil (lembram do rodízio?)
+]
+]
+
+.pull-right[
+.texto2[Fechadas]
+.font90[
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/></svg> Mais rápidas
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/></svg> Permitem mensuração múltipla
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF7070;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM175 175c9.4-9.4 24.6-9.4 33.9 0l47 47 47-47c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9l-47 47 47 47c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-47-47-47 47c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l47-47-47-47c-9.4-9.4-9.4-24.6 0-33.9z"/></svg> *Wording effects*, problemas de compreensão, desejabilidade, etc.
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF7070;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM175 175c9.4-9.4 24.6-9.4 33.9 0l47 47 47-47c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9l-47 47 47 47c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-47-47-47 47c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l47-47-47-47c-9.4-9.4-9.4-24.6 0-33.9z"/></svg> Mais propensas a *satisficing*
+]
+]
+
+
+
+
+---
+.texto[Redação importa]
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Pequenas mudanças de palavras mudam resultados, mesmo quando parecem sinônimos
+
+.font90[
+- "Proibir" vs. "não permitir" ([Rugg 1941](https://doi.org/10.1086/265467))
+- "Inflação" vs. "preços em geral" ([Bruine de Bruin et al. 2012](https://doi.org/10.1016/j.joep.2012.02.001)): veremos à tarde
+]
+
+--
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> E não há um manual único na área: a mesma pergunta é escrita de várias formas por diferentes institutos
+
+
+
+
+---
+class: inverse, mline, middle, center
+background-color: #282A36
+
+# Atividade 2
+
+
+
+
+---
+.texto[Atividade 2] Revisão de perguntas
+
+.pull-left[
+Em grupos, para cada pergunta a seguir:
+
+.font90[
+<svg aria-hidden="true" role="img" viewBox="0 0 256 512" style="height:1em;width:0.5em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M160 64c0-11.8-6.5-22.6-16.9-28.2s-23-5-32.8 1.6l-96 64C-.5 111.2-4.4 131 5.4 145.8s29.7 18.7 44.4 8.9L96 123.8V416H32c-17.7 0-32 14.3-32 32s14.3 32 32 32h96 96c17.7 0 32-14.3 32-32s-14.3-32-32-32H160V64z"/></svg> .texto2[Diagnosticar]: que problemas há no enunciado, nas alternativas e na escala?
+
+<svg aria-hidden="true" role="img" viewBox="0 0 320 512" style="height:1em;width:0.62em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M142.9 96c-21.5 0-42.2 8.5-57.4 23.8L54.6 150.6c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L40.2 74.5C67.5 47.3 104.4 32 142.9 32C223 32 288 97 288 177.1c0 38.5-15.3 75.4-42.5 102.6L109.3 416H288c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-12.9 0-24.6-7.8-29.6-19.8s-2.2-25.7 6.9-34.9L200.2 234.5c15.2-15.2 23.8-35.9 23.8-57.4c0-44.8-36.3-81.1-81.1-81.1z"/></svg> .texto2[Reescrever]: proponha uma nova versão
+
+<svg aria-hidden="true" role="img" viewBox="0 0 320 512" style="height:1em;width:0.62em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 64C0 46.3 14.3 32 32 32H272c13.2 0 25 8.1 29.8 20.4s1.5 26.3-8.2 35.2L162.3 208H184c75.1 0 136 60.9 136 136s-60.9 136-136 136H105.4C63 480 24.2 456 5.3 418.1l-1.9-3.8c-7.9-15.8-1.5-35 14.3-42.9s35-1.5 42.9 14.3l1.9 3.8c8.1 16.3 24.8 26.5 42.9 26.5H184c39.8 0 72-32.2 72-72s-32.2-72-72-72H80c-13.2 0-25-8.1-29.8-20.4s-1.5-26.3 8.2-35.2L189.7 96H32C14.3 96 0 81.7 0 64z"/></svg> .texto2[Justificar]: qual princípio sustenta cada mudança?
+]
+]
+
+.pull-right[
+.alert[
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF7070;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM216 336h24V272H216c-13.3 0-24-10.7-24-24s10.7-24 24-24h48c13.3 0 24 10.7 24 24v88h8c13.3 0 24 10.7 24 24s-10.7 24-24 24H216c-13.3 0-24-10.7-24-24s10.7-24 24-24zm40-208a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></svg> Todas as perguntas foram .texto2[efetivamente aplicadas] em pesquisas brasileiras e estão no [Cesop](https://www.cesop.unicamp.br/por/banco_de_dados)
+]
+
+.font90[
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> As alternativas que veremos depois foram propostas por estudantes de pós-graduação do IESP-UERJ, em um exercício de revisão de questionários
+]
+]
+
+
+
+
+---
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> .texto2[P:] quais problemas há nessa pergunta?
+
+&lt;br&gt;
+.font90[
+&gt; O presidente Lula tem pressionado o Banco Central para diminuir a taxa de juros no Brasil, mas o Banco Central diz que essa taxa de juros alta é necessária para conter a inflação, e que os juros poderão subir mais nos próximos meses. Na sua opinião, o presidente Lula está agindo bem ou está agindo mal ao pressionar o Banco Central para reduzir a taxa de juros no país?
+
+- 1 Está agindo bem
+- 2 Está agindo mal
+- 99 Não sabe
+]
+
+.font80[
+Fonte: Datafolha, Avaliação do presidente Lula – 100 dias (mar. 2023), P.18. [Cesop](https://www.cesop.unicamp.br/por/banco_de_dados/v/4711)
+]
+
+???
+Verbo carregado ("pressionado"); argumento de um lado só, e o Banco Central tem a última palavra (efeito de recência no telefone/presencial); pergunta pressupõe conhecimento sobre juros; enunciado longo; duas avaliações misturadas (o pedido e a forma de pedir).
+
+
+
+
+---
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> .texto2[Uma redação alternativa:]
+
+&lt;br&gt;
+.font90[
+&gt; O presidente Lula vem pedindo para o Banco Central para diminuir a taxa de juros no Brasil [...]. Na sua opinião, o presidente Lula está:
+
+- Agindo bem
+- Agindo mal
+- Não sabe
+]
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> "Pressionar" `\(\rightarrow\)` "pedir": verbo mais neutro
+
+--
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Resolve tudo? A estrutura de um lado só continua. Uma alternativa seria apresentar .texto2[os dois argumentos], em ordem alternada entre entrevistas
+
+
+
+
+---
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> .texto2[P:] e essa?
+
+&lt;br&gt;
+.font90[
+&gt; Na sua opinião, a atual taxa de juros no Brasil, definida pelo Banco Central, é mais alta do que deveria, mas baixa do que deveria ou é adequada? (SE MAIS ALTA OU MAIS BAIXA) Muito ou um pouco?
+
+.pull-left[
+- 1 Muito mais alta do que deveria
+- 2 Um pouco mais alta do que deveria
+- 3 Adequada
+]
+
+.pull-right[
+- 4 Um pouco mais baixa do que deveria
+- 5 Muito mais baixo do que deveria
+- 99 Não sabe
+]
+]
+
+.font80[
+Fonte: Datafolha (mar. 2023), P.17. [Cesop](https://www.cesop.unicamp.br/por/banco_de_dados/v/4711)
+]
+
+
+
+
+---
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> .texto2[Uma redação alternativa:]
+
+&lt;br&gt;
+.font90[
+&gt; A taxa básica de juros, definida pelo Banco Central, influencia outras taxas de juros no país [...]. Na sua opinião, a atual taxa de juros no Brasil, é:
+
+- Mais alta do que deveria
+- Adequada
+- Mais baixa do que deveria
+- Não sabe
+]
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Explica o conceito antes de perguntar
+
+--
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Resolve tudo? Perde granularidade e introduz uma informação que pode ter efeitos sobre respostas em diferentes grupos
+
+???
+O original tem bom branching (direção, depois intensidade) e até erros de digitação que foram a campo ("mas baixa", "muito mais baixo"). A alternativa explica o conceito, o que ajuda a compreensão, mas perde a intensidade e pode induzir respostas: quem não tinha opinião passa a ter uma, formada pelo enunciado.
+
+
+
+
+---
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> .texto2[A mesma alternativa, com *branching*:]
+
+.font90[
+&gt; A taxa básica de juros, definida pelo Banco Central, influencia outras taxas de juros no país [...]. Na sua opinião, a atual taxa de juros no Brasil é:
+]
+
+.pull-c-left[
+- Mais alta do que deveria
+- Adequada
+- Mais baixa do que deveria
+- Não sabe
+]
+
+.pull-c-center[
+(SE MAIS ALTA) Muito ou um pouco?
+- Muito mais alta
+- Um pouco mais alta
+]
+
+.pull-c-right[
+(SE MAIS BAIXA) Muito ou um pouco?
+- Muito mais baixa
+- Um pouco mais baixa
+]
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Primeiro a direção, depois a intensidade: recupera a granularidade sem ler cinco opções de uma vez
+
+
+
+
+
+---
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> .texto2[P:] quais problemas há nessas perguntas?
+
+.font80[
+&gt; Nos últimos anos, tem-se falado que muitas pessoas mudaram de classe social. Pensando nisso, considerando os últimos 8 anos, o(a) sr(a) diria que o(a) sr(a) e sua família mudaram de classe social ou permaneceram na mesma classe que estavam há 8 anos atrás? (RU)
+
+- 1 Mudaram de classe social; 2 Permaneceram na mesma classe; 8 Não sabe; 9 Não respondeu
+
+&gt; Há 8 anos atrás, o(a) sr(a) e a sua família pertenciam à classe: (LEIA AS ALTERNATIVAS - RU)
+
+- 01 Mais alta; 02 Média alta; 03 Média média; 04 Média baixa; 05 Baixa; 06 Mais baixa; 88 Não sabe; 99 Não respondeu
+]
+
+.font80[
+Fonte: A Cara da Democracia 2020 (INCT-IDDC), Q29 e Q30. [Cesop](https://www.cesop.unicamp.br/por/banco_de_dados/v/4689)
+]
+
+???
+Preâmbulo que induz ("tem-se falado que muitas pessoas mudaram"); conceito vago ("classe"); período de recordação longo (8 anos); rótulos difíceis de distinguir ("média média"); "mudaram" não diz a direção.
+
+
+
+
+---
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> .texto2[Uma redação alternativa:]
+
+&lt;br&gt;
+.font90[
+&gt; Você diria que a situação econômica da sua família melhorou ou piorou nos últimos três meses?
+
+- Melhorou
+- Piorou
+- Permaneceu igual
+]
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Troca um conceito vago ("classe") por um mais próximo da experiência; período curto
+
+--
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Resolve tudo? Note que .texto2[o construto mudou]: mobilidade de classe `\(\neq\)` situação econômica recente. E o enunciado oferece duas opções, mas a escala tem três
+
+
+
+
+---
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> .texto2[P:] quais problemas há nessa pergunta sobre renda familiar?
+
+&lt;br&gt;
+.font90[
+&gt; Somando a sua renda com a renda das pessoas que moram com você, quanto é aproximadamente a renda familiar na sua casa? (MOSTRE CARTÃO DE RENDA)
+
+- 8 faixas (de "até R$ 1.302" a "R$ 65.101 ou mais"); NS e Recusa espontâneas
+]
+
+.font80[
+Fonte: Datafolha (mar. 2023), RENDAF. [Cesop](https://www.cesop.unicamp.br/por/banco_de_dados/v/4711)
+]
+
+???
+Enunciado curto e cartão visual, mas sem período de referência nem lista de componentes da renda (bicos, benefícios, aposentadoria).
+
+
+
+
+---
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> .texto2[Uma alternativa], de outra pesquisa:
+
+.font80[
+&gt; Você poderia me dizer qual é a renda total da sua família, por mês? Então, você deve somar total de rendimentos de todas as pessoas da casa (incluindo: salários, trabalho informal, bolsa-auxílio, aposentadoria, pensão, “bicos”, etc.)? AO RESPONDER, CONSIDERE A RENDA FAMILIAR TOTAL NO MÊS DE MARÇO. (LER OPÇÕES)
+
+- 8 faixas (de "até 1 SM" a "mais de 20 SM")
+
+Fonte: A Cara da Democracia 2020 (INCT-IDDC), C4. [Cesop](https://www.cesop.unicamp.br/por/banco_de_dados/v/4689)
+]
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Lista os componentes da renda (*cues*) e fixa um mês de referência
+
+--
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Resolve tudo? É longa, mistura pergunta e instrução e pede para ler 8 faixas em voz alta
+
+
+
+
+---
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> .texto2[P:] o que mudou?
+
+.pull-left[
+.texto2[Original (1995)]
+
+.font80[
+&gt; No seu trabalho você é:
+
+- Assalariado com carteira; Assalariado sem carteira; Empregador; Autônomo; Conta própria; Funcionário público
+]
+]
+
+.pull-right[
+.texto2[Alternativa]
+
+.font80[
+&gt; Qual a sua situação de trabalho atual?
+
+- Trabalho com carteira assinada; Trabalho sem carteira assinada; Autônomo(a) ou conta própria; Empregador(a); Servidor(a) público(a); Não estou trabalhando atualmente
+]
+]
+
+.font80[
+Fonte: Datafolha, A mulher e o trabalho (jun. 1995), P1. [Cesop](https://www.cesop.unicamp.br/por/banco_de_dados/v/1485)
+]
+
+--
+
+.font90[
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Resolve "autônomo" vs. "conta própria", mas junta desocupados e inativos. A PNADc usa .texto2[várias perguntas curtas] e uma semana de referência
+]
+
+
+
+
+---
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> .texto2[P:] quais problemas há nessa pergunta?
+
+&lt;br&gt;
+.font90[
+&gt; Você costuma jogar na Loto mesmo que raramente? Com que frequência?
+
+- Toda semana / quase toda semana / sempre
+- De vez em quando
+- Raramente
+- Não joga
+
+&gt; (Só para quem joga no bicho): Em média quanto você costuma jogar por semana no Jogo do Bicho? (Resposta em Cz$)
+]
+
+.font80[
+Fonte: Datafolha, Jogo do Bicho (jun. 1988). [Cesop](https://www.cesop.unicamp.br/por/banco_de_dados/v/120)
+]
+
+???
+Duas perguntas em uma (se joga e com que frequência); quantificadores vagos; "costuma" sem período; "em média por semana" exige um cálculo difícil; tema que pode gerar desejabilidade.
+
+
+
+
+---
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> .texto2[Uma alternativa:]
+
+&lt;br&gt;
+.font90[
+&gt; Nos últimos 30 dias, você fez alguma aposta em loterias (Mega-Sena, Lotofácil, etc.)?
+
+- Sim; Não
+
+&gt; (Se sim) Quantas vezes você apostou nos últimos 30 dias?
+
+- 1 vez; de 2 a 5 vezes; de 6 a 10 vezes; mais de 10 vezes
+]
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Separa as perguntas, troca quantificadores vagos por números e fixa um período curto
+
+--
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Hoje, com as *bets*, como medir o .texto2[gasto] das famílias com apostas?
+
+
+
+
+---
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> .texto2[E a pergunta sensível?] Uma alternativa:
+
+.font80[
+&gt; As respostas desta pesquisa são anônimas. Muitas pessoas jogam no bicho de vez em quando. Você, por acaso, jogou no bicho nos últimos 30 dias?
+
+- Sim; Não
+
+&gt; (Se sim) Somando todas as apostas dos últimos 30 dias, quanto você gastou no jogo do bicho?
+
+- Até R$ 20; de R$ 21 a R$ 50; de R$ 51 a R$ 100; mais de R$ 100
+]
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Anonimato e uma introdução que normaliza o jogo reduzem a desejabilidade; 30 dias facilitam a recuperação
+
+--
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Resolve tudo? Faixas reduzem recusas, mas sinalizam o que é "normal" gastar
+
+???
+Em temas muito sensíveis, há técnicas indiretas, como o *list experiment* (item count technique).
+
+
+
+
+
+---
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> .texto2[P:] quais problemas há nessa pergunta?
+
+&lt;br&gt;
+.font90[
+&gt; Toda mulher deve trabalhar fora, mesmo que não precise?
+
+- Concorda totalmente; Concorda em parte; Discorda totalmente; Discorda em parte
+]
+
+.font80[
+Fonte: Datafolha, A mulher e o trabalho (jun. 1995), P7a. [Cesop](https://www.cesop.unicamp.br/por/banco_de_dados/v/1485)
+]
+
+???
+Escala fora de ordem: "discorda totalmente" vem antes de "discorda em parte".
+
+
+
+
+---
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> .texto2[Uma redação alternativa:]
+
+&lt;br&gt;
+.font90[
+&gt; Você concorda ou discorda da afirmação: Toda mulher deve ter o direito de trabalhar fora de casa, mesmo que não precise financeiramente?
+
+- Concordo totalmente; Concordo parcialmente; Discordo parcialmente; Discordo totalmente
+]
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> A ordem da escala foi corrigida
+
+--
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Resolve tudo? "Deve trabalhar" virou "deve ter o direito de trabalhar": .texto2[é outra pergunta]
+
+
+
+
+---
+.texto[Resumo]
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Quase todo problema que vimos é de .texto2[mensuração], não de amostra
+
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6272A4;overflow:visible;position:relative;"><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM241 377c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l87-87-87-87c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L345 239c9.4 9.4 9.4 24.6 0 33.9L241 377z"/></svg> Boas revisões resolvem um problema e, às vezes, criam outro
+
+.font90[
+- Explicar o conceito ajuda a compreensão, mas pode induzir a resposta
+- Simplificar a escala ajuda o relato, mas perde intensidade
+- Trocar o conceito melhora a clareza, mas muda o construto
+]
+
+--
+
+.alert[<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#FF7070;overflow:visible;position:relative;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM216 336h24V272H216c-13.3 0-24-10.7-24-24s10.7-24 24-24h48c13.3 0 24 10.7 24 24v88h8c13.3 0 24 10.7 24 24s-10.7 24-24 24H216c-13.3 0-24-10.7-24-24s10.7-24 24-24zm40-208a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></svg> Em séries históricas, toda mudança tem um custo adicional: a comparabilidade. Voltamos a isso à tarde]
+    </textarea>
+<style data-target="print-only">@media screen {.remark-slide-container{display:block;}.remark-slide-scaler{box-shadow:none;}}</style>
+<script src="https://remarkjs.com/downloads/remark-latest.min.js"></script>
+<script>var slideshow = remark.create();
+if (window.HTMLWidgets) slideshow.on('afterShowSlide', function (slide) {
+  window.dispatchEvent(new Event('resize'));
+});
+(function(d) {
+  var s = d.createElement("style"), r = d.querySelector(".remark-slide-scaler");
+  if (!r) return;
+  s.type = "text/css"; s.innerHTML = "@page {size: " + r.style.width + " " + r.style.height +"; }";
+  d.head.appendChild(s);
+})(document);
+
+(function(d) {
+  var el = d.getElementsByClassName("remark-slides-area");
+  if (!el) return;
+  var slide, slides = slideshow.getSlides(), els = el[0].children;
+  for (var i = 1; i < slides.length; i++) {
+    slide = slides[i];
+    if (slide.properties.continued === "true" || slide.properties.count === "false") {
+      els[i - 1].className += ' has-continuation';
+    }
+  }
+  var s = d.createElement("style");
+  s.type = "text/css"; s.innerHTML = "@media print { .has-continuation { display: none; } }";
+  d.head.appendChild(s);
+})(document);
+// delete the temporary CSS (for displaying all slides initially) when the user
+// starts to view slides
+(function() {
+  var deleted = false;
+  slideshow.on('beforeShowSlide', function(slide) {
+    if (deleted) return;
+    var sheets = document.styleSheets, node;
+    for (var i = 0; i < sheets.length; i++) {
+      node = sheets[i].ownerNode;
+      if (node.dataset["target"] !== "print-only") continue;
+      node.parentNode.removeChild(node);
+    }
+    deleted = true;
+  });
+})();
+// add `data-at-shortcutkeys` attribute to <body> to resolve conflicts with JAWS
+// screen reader (see PR #262)
+(function(d) {
+  let res = {};
+  d.querySelectorAll('.remark-help-content table tr').forEach(tr => {
+    const t = tr.querySelector('td:nth-child(2)').innerText;
+    tr.querySelectorAll('td:first-child .key').forEach(key => {
+      const k = key.innerText;
+      if (/^[a-z]$/.test(k)) res[k] = t;  // must be a single letter (key)
+    });
+  });
+  d.body.setAttribute('data-at-shortcutkeys', JSON.stringify(res));
+})(document);
+(function() {
+  "use strict"
+  // Replace <script> tags in slides area to make them executable
+  var scripts = document.querySelectorAll(
+    '.remark-slides-area .remark-slide-container script'
+  );
+  if (!scripts.length) return;
+  for (var i = 0; i < scripts.length; i++) {
+    var s = document.createElement('script');
+    var code = document.createTextNode(scripts[i].textContent);
+    s.appendChild(code);
+    var scriptAttrs = scripts[i].attributes;
+    for (var j = 0; j < scriptAttrs.length; j++) {
+      s.setAttribute(scriptAttrs[j].name, scriptAttrs[j].value);
+    }
+    scripts[i].parentElement.replaceChild(s, scripts[i]);
+  }
+})();
+(function() {
+  var links = document.getElementsByTagName('a');
+  for (var i = 0; i < links.length; i++) {
+    if (/^(https?:)?\/\//.test(links[i].getAttribute('href'))) {
+      links[i].target = '_blank';
+    }
+  }
+})();</script>
+
+<script>
+slideshow._releaseMath = function(el) {
+  var i, text, code, codes = el.getElementsByTagName('code');
+  for (i = 0; i < codes.length;) {
+    code = codes[i];
+    if (code.parentNode.tagName !== 'PRE' && code.childElementCount === 0) {
+      text = code.textContent;
+      if (/^\\\((.|\s)+\\\)$/.test(text) || /^\\\[(.|\s)+\\\]$/.test(text) ||
+          /^\$\$(.|\s)+\$\$$/.test(text) ||
+          /^\\begin\{([^}]+)\}(.|\s)+\\end\{[^}]+\}$/.test(text)) {
+        code.outerHTML = code.innerHTML;  // remove <code></code>
+        continue;
+      }
+    }
+    i++;
+  }
+};
+slideshow._releaseMath(document);
+</script>
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+(function () {
+  var script = document.createElement('script');
+  script.type = 'text/javascript';
+  script.src  = 'https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-MML-AM_CHTML';
+  if (location.protocol !== 'file:' && /^https?:/.test(script.src))
+    script.src  = script.src.replace(/^https?:/, '');
+  document.getElementsByTagName('head')[0].appendChild(script);
+})();
+</script>
+  </body>
+</html>
